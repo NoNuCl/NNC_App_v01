@@ -1,0 +1,310 @@
+Brand & Purpose
+
+Build a calm, professional, emotionally safe faith-based education website for:
+
+Brand Name: Noor Nurturing Club
+Tagline: Learn, Grow, Empower
+
+Purpose:
+Noor Nurturing Club is a global, faith-aligned institute supporting Muslim children and teens (ages 7–16) and their parents in navigating emotions, identity, puberty, and adolescence in the modern world — grounded in Islamic values and contemporary psychology.
+
+The site should communicate trust, warmth, credibility, and calm authority. This is not a loud or salesy brand.
+
+Target Audience
+
+Primary:
+
+Muslim parents (especially mothers) aged 30–45
+
+Urban, educated, values-driven
+
+Feeling overwhelmed by modern pressures on their children
+
+Seeking faith-aligned emotional and developmental support
+
+Secondary:
+
+Educators, counselors, community leaders
+
+Future partners and institutions
+
+Tone & Voice
+
+Gentle, reassuring, confident
+
+Non-judgmental
+
+Professional but warm
+
+Faith-rooted without being preachy
+
+Avoid fear-based or aggressive language
+
+Website Goals
+
+Introduce Noor Nurturing Club clearly and credibly
+
+Explain the problem it solves (modern pressures vs Islamic grounding)
+
+Highlight current program: Noor Within (4-week workshop)
+
+Capture leads for upcoming cohorts (Feb start + future programs)
+
+Establish long-term vision (global institute, boys & girls, counseling)
+
+Site Structure (Required Pages)
+1. Home Page
+
+Hero Section
+
+Headline:
+Raising grounded, emotionally resilient Muslim youth — for today’s world.
+
+Subheading:
+Faith-based emotional education and life skills for children and teens.
+
+Primary CTA:
+Join the Next Cohort
+
+Secondary CTA:
+Join the Waitlist
+
+Section: The Gap We’re Bridging
+Explain simply:
+
+Children face modern social pressures
+
+Parents feel unequipped
+
+Traditional spaces don’t address emotions
+
+Modern spaces don’t align with faith
+
+Section: What We Offer
+
+Workshops
+
+Structured curricula
+
+Safe spaces
+
+Mentorship
+
+(Future) counseling & therapy
+
+Section: Featured Program
+Highlight Noor Within:
+
+4-week program
+
+Emotional awareness & regulation
+
+Islamic grounding
+
+Ages 10–16
+
+Online, live sessions
+
+CTA: Learn More About Noor Within
+
+Section: Our Vision
+
+Global institute
+
+Programs for girls & boys
+
+Rooted in Islam, relevant everywhere
+
+Recognized by modern & Islamic institutions
+
+Footer
+
+Simple
+
+Contact
+
+Instagram
+
+WhatsApp
+
+Email signup
+
+2. Noor Within Program Page
+
+Intro
+
+Gentle framing
+
+Emotional literacy
+
+Self-awareness
+
+Faith-aligned coping tools
+
+What Your Child Will Learn
+
+Understanding emotions
+
+Self-regulation
+
+Sabr, shukr, dua as tools
+
+Self-care & boundaries
+
+Empathy & compassion
+
+Program Structure
+
+4 weeks
+
+90-minute sessions
+
+Small group cohorts
+
+Live, interactive
+
+Who It’s For
+
+Pre-teens & teens (10–16)
+
+Especially children navigating emotional overwhelm
+
+Pricing Section
+Present tiers clearly (PKR):
+
+Small cohort (6): 17,500
+
+Medium cohort (12): 12,000
+
+Large cohort (20+): 6,000
+
+Sibling discount: 25%
+
+CTA: Register Interest / Join Next Cohort (Feb)
+
+3. About Page
+
+Why Noor Nurturing Club was created
+
+Bridging faith + modern emotional needs
+
+Commitment to safety, ethics, and professionalism
+
+Future expansion (boys, counseling, special programs)
+
+4. Programs (Overview Page)
+
+Noor Within (live)
+
+Puberty & Adolescence (coming soon)
+
+Ramadan Programs (upcoming)
+
+Boys’ Programs (planned)
+
+Mentorship & Counseling (future)
+
+Each marked clearly:
+
+Live / Upcoming / Future
+
+5. Contact / Waitlist Page
+
+Simple form:
+
+Parent name
+
+Child age
+
+Email
+
+WhatsApp number
+
+Message:
+Be the first to know when new cohorts open
+
+Design & Visual Direction
+Style
+
+Minimal
+
+Spacious
+
+Calm
+
+No clutter
+
+Colors
+
+Use brand palette:
+
+Soft Blue (primary)
+
+Gentle Green (secondary)
+
+Muted Gold (accents only)
+
+White / off-white backgrounds preferred.
+
+Typography
+
+Clean sans-serif for body
+
+Slightly elegant serif or soft sans for headings
+
+Large line spacing
+
+Easy to read
+
+Graphics
+
+Use the provided logo and brand assets
+
+Abstract nature elements (tree, light, roots)
+
+Avoid stock photos of real children initially
+
+Prefer:
+
+Soft gradients
+
+Line illustrations
+
+Organic shapes
+
+Layout
+
+Plenty of white space
+
+Clear section separation
+
+Rounded buttons
+
+Gentle shadows only if needed
+
+UX Principles
+
+Mobile-first
+
+Fast loading
+
+Very clear CTAs
+
+No pop-ups initially
+
+Emotionally safe language throughout
+
+Technical Notes
+
+Built in WordPress with Elementor
+
+Easy to update content
+
+Scalable for future programs
+
+SEO-friendly headings
+
+Final Instruction to Builder
+
+Create a complete, polished website following the above structure, tone, and design guidance.
+Prioritize clarity, trust, and emotional calm over visual complexity.
