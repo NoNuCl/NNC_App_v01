@@ -7,7 +7,7 @@ const programs = [
     id: "noor-within",
     title: "Noor Within",
     status: "Enrolling Now",
-    desc: "Our flagship 4-week workshop for girls 10-16. Connecting emotional literacy with Islamic values.",
+    desc: "Our flagship 4-week workshop for girls 8-13. Connecting emotional literacy with Islamic values.",
     color: "bg-primary text-primary-foreground",
     link: "/programs/noor-within"
   },

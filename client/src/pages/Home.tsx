@@ -19,7 +19,7 @@ export default function Home() {
               animate={{ opacity: 1, y: 0 }}
               className="inline-block px-4 py-1.5 rounded-full bg-secondary text-secondary-foreground text-sm font-semibold tracking-wide mb-6"
             >
-              XXX
+              For Parents and Guardians
             </motion.span>
             
             <motion.h1 
@@ -40,7 +40,7 @@ export default function Home() {
               className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto mb-10 leading-relaxed"
             >
               Bridging the gap between emotional education and faith. 
-              Equipping the next generation with the tools to navigate a complex world with heart and Iman.
+              Equipping the next generation with the tools to navigate a complex world with Heart and Iman.
             </motion.p>
 
             <motion.div 
@@ -83,7 +83,7 @@ export default function Home() {
               />
               <div className="absolute -bottom-8 -right-8 bg-secondary p-8 rounded-[2rem] shadow-lg hidden md:block">
                 <p className="font-serif text-2xl font-bold text-secondary-foreground">
-                  "Verily, with hardship <br/> comes ease."
+                  "Verily, with hardship <br/> comes ease."<br/> (Quran; 94:5-6)
                 </p>
               </div>
             </motion.div>
@@ -135,7 +135,7 @@ export default function Home() {
           <span className="text-accent font-medium tracking-widest uppercase text-sm mb-4 block">Currently Enrolling</span>
           <h2 className="text-3xl md:text-5xl font-serif font-bold mb-6">Noor Within Program</h2>
           <p className="text-primary-foreground/80 max-w-2xl mx-auto text-lg mb-10">
-            A 4-week transformative journey for girls aged 10-16. 
+            A 4-week transformative journey for girls aged 8-13. 
             Connecting heart, mind, and soul through interactive workshops.
           </p>
           
