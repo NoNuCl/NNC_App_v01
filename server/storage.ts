@@ -1,5 +1,9 @@
 import { db } from "./db";
-import { leads, type InsertLead, type Lead } from "@shared/schema";
+import {
+  leads,
+  type InsertLead,
+  type Lead
+} from "@shared/schema";
 
 export interface IStorage {
   createLead(lead: InsertLead): Promise<Lead>;
