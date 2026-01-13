@@ -50,12 +50,12 @@ export default function Home() {
               className="flex flex-col sm:flex-row gap-4 justify-center"
             >
               <Link href="/programs/noor-within">
-                <button className="px-8 py-4 rounded-full bg-primary text-primary-foreground font-semibold shadow-lg shadow-primary/25 hover:shadow-xl hover:-translate-y-1 transition-all flex items-center justify-center gap-2">
+                <button className="px-8 py-4 rounded-full bg-[#a5cbe5] text-primary font-semibold shadow-lg shadow-primary/25 hover:bg-accent hover:shadow-xl hover:-translate-y-1 transition-all flex items-center justify-center gap-2">
                   Join Next Cohort <ArrowRight className="w-4 h-4" />
                 </button>
               </Link>
               <Link href="/about">
-                <button className="px-8 py-4 rounded-full bg-white border border-primary/20 text-primary font-semibold hover:bg-primary/5 transition-all">
+                <button className="px-8 py-4 rounded-full bg-accent text-primary-foreground font-semibold shadow-lg shadow-primary/25 hover:bg-[#a5cbe5] hover:shadow-xl hover:-translate-y-1 transition-all flex items-center justify-center gap-2">
                   Our Vision
                 </button>
               </Link>
@@ -81,7 +81,7 @@ export default function Home() {
                 alt="Sunlight filtering through leaves" 
                 className="rounded-[2rem] shadow-2xl"
               />
-              <div className="absolute -bottom-8 -right-8 bg-secondary p-8 rounded-[2rem] shadow-lg hidden md:block">
+              <div className="absolute -bottom-8 -right-8 bg-secondary p-8 rounded-[2rem] shadow-lg md:block">
                 <p className="font-serif text-2xl font-bold text-secondary-foreground">
                   "Verily, with hardship <br/> comes ease."<br/> (Quran; 94:5-6)
                 </p>
@@ -115,7 +115,7 @@ export default function Home() {
                   { icon: Sparkles, label: "Life Skills" },
                 ].map((item, i) => (
                   <div key={i} className="flex items-center gap-3">
-                    <div className="p-2 bg-accent/10 rounded-lg text-accent">
+                    <div className="p-2 bg-secondary/15 rounded-lg text-secondary">
                       <item.icon className="w-5 h-5" />
                     </div>
                     <span className="font-medium text-foreground">{item.label}</span>
@@ -128,19 +128,19 @@ export default function Home() {
       </section>
 
       {/* Featured Program */}
-      <section className="py-24 bg-primary text-primary-foreground relative overflow-hidden">
+      <section className="py-24 bg-background text-primary-foreground relative overflow-hidden">
         <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-5" />
         
         <div className="container mx-auto px-6 relative z-10 text-center">
-          <span className="text-accent font-medium tracking-widest uppercase text-sm mb-4 block">Currently Enrolling</span>
-          <h2 className="text-3xl md:text-5xl font-serif font-bold mb-6">Noor Within Program</h2>
-          <p className="text-primary-foreground/80 max-w-2xl mx-auto text-lg mb-10">
+          <span className="text-primary font-medium tracking-widest uppercase text-sm mb-4 block">Currently Enrolling</span>
+          <h2 className="text-3xl md:text-5xl font-serif font-bold mb-6 text-primary">Noor Within - Finding Your Feelings</h2>
+          <p className="text-primary/90 max-w-2xl mx-auto text-lg mb-10">
             A 4-week transformative journey for girls aged 8-13. 
             Connecting heart, mind, and soul through interactive workshops.
           </p>
           
           <Link href="/programs/noor-within">
-            <button className="px-8 py-4 rounded-full bg-white text-primary font-bold shadow-lg hover:bg-accent hover:text-white transition-all duration-300">
+            <button className="px-8 py-4 rounded-full bg-[#a5cbe5] text-primary-foreground font-bold shadow-lg hover:bg-accent hover:text-white transition-all duration-300">
               View Program Details
             </button>
           </Link>

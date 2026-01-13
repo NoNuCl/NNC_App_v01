@@ -35,7 +35,8 @@ export function Navbar() {
       <div className="container mx-auto px-6 flex items-center justify-between">
         <Link href="/" className="group flex items-center gap-2">
           <div className="p-2 bg-primary/10 rounded-full group-hover:bg-primary/20 transition-colors">
-            <Leaf className="w-5 h-5 text-primary" />
+            <Leaf className="w-5 h-5 text-secondary" />
+            {/* <img src="https://commons.wikimedia.org/wiki/File:LEGO_logo.svg" alt="Noor Nurturing Club Logo" className="w-8 h-8"/> */}
           </div>
           <span className="font-serif text-2xl font-bold text-primary tracking-tight">
             Noor Nurturing Club
@@ -56,7 +57,7 @@ export function Navbar() {
             </Link>
           ))}
           <Link href="/programs/noor-within">
-            <button className="px-5 py-2.5 rounded-full bg-primary text-primary-foreground text-sm font-semibold shadow-lg shadow-primary/20 hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300">
+            <button className="px-5 py-2.5 rounded-full bg-secondary text-primary-foreground text-sm font-semibold shadow-lg shadow-primary/20 hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300">
               Join Cohort
             </button>
           </Link>
