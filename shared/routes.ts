@@ -18,6 +18,7 @@ export const api = {
       path: '/api/leads',
       input: insertLeadSchema,
       responses: {
+        200: z.custom<typeof leads.$inferSelect>(),
         201: z.custom<typeof leads.$inferSelect>(),
         400: errorSchemas.validation,
         500: errorSchemas.internal,
