@@ -34,12 +34,11 @@ export function Navbar() {
     >
       <div className="container mx-auto px-6 flex items-center justify-between">
         <Link href="/" className="group flex items-center gap-2">
-          <div className="p-2 bg-primary/10 rounded-full group-hover:bg-primary/20 transition-colors">
-            {/* <Leaf className="w-5 h-5 text-secondary" /> */}
+          <div className="w-12 h-12 bg-primary/10 rounded-full group-hover:bg-primary/20 transition-colors flex items-center justify-center overflow-hidden">
             <img 
               src="/RoundLogoOutline.png" 
               alt="Noor Nurturing Club Logo" 
-              className="w-16 h-16 object-contain scale-150"
+              className="w-full h-full object-contain scale-[1.8]"
             />
           </div>
           <span className="font-serif text-2xl font-bold text-primary tracking-tight">
