@@ -38,7 +38,7 @@ export function Navbar() {
             <img 
               src="/RoundLogoOutline.png" 
               alt="Noor Nurturing Club Logo" 
-              className="w-full h-full object-contain scale-[3.75]"
+              className="w-full h-full object-contain scale-[3.5] ml-0.5"
             />
           </div>
           <span className="font-serif text-2xl font-bold text-primary tracking-tight">

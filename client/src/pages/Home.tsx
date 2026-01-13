@@ -13,52 +13,70 @@ export default function Home() {
         <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-primary/5 rounded-full blur-3xl translate-y-1/4 -translate-x-1/4" />
 
         <div className="container mx-auto px-6 relative z-10">
-          <div className="max-w-4xl mx-auto text-center">
-            <motion.span 
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              className="inline-block px-4 py-1.5 rounded-full bg-secondary text-secondary-foreground text-sm font-semibold tracking-wide mb-6"
-            >
-              For Parents and Guardians
-            </motion.span>
-            
-            <motion.h1 
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.1 }}
-              className="text-4xl md:text-6xl lg:text-7xl font-bold font-serif text-primary leading-[1.1] mb-8"
-            >
-              Raising grounded, <br className="hidden md:block"/>
-              <span className="text-accent italic">emotionally resilient</span> <br className="hidden md:block"/>
-              Muslim youth.
-            </motion.h1>
+          <div className="flex flex-col lg:flex-row items-center gap-12 max-w-6xl mx-auto">
+            <div className="flex-1 text-center lg:text-left">
+              <motion.span 
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                className="inline-block px-4 py-1.5 rounded-full bg-secondary text-secondary-foreground text-sm font-semibold tracking-wide mb-6"
+              >
+                For Parents and Guardians
+              </motion.span>
+              
+              <motion.h1 
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.1 }}
+                className="text-4xl md:text-6xl lg:text-7xl font-bold font-serif text-primary leading-[1.1] mb-8"
+              >
+                Raising grounded, <br className="hidden md:block"/>
+                <span className="text-accent italic">emotionally resilient</span> <br className="hidden md:block"/>
+                Muslim youth.
+              </motion.h1>
 
-            <motion.p 
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.2 }}
-              className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto mb-10 leading-relaxed"
-            >
-              Bridging the gap between emotional education and faith. 
-              Equipping the next generation with the tools to navigate a complex world with Heart and Iman.
-            </motion.p>
+              <motion.p 
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.2 }}
+                className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto lg:mx-0 mb-10 leading-relaxed"
+              >
+                Bridging the gap between emotional education and faith. 
+                Equipping the next generation with the tools to navigate a complex world with Heart and Iman.
+              </motion.p>
 
-            <motion.div 
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.3 }}
-              className="flex flex-col sm:flex-row gap-4 justify-center"
+              <motion.div 
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.3 }}
+                className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start"
+              >
+                <Link href="/programs/noor-within">
+                  <button className="px-8 py-4 rounded-full bg-[#a5cbe5] text-primary font-semibold shadow-lg shadow-primary/25 hover:bg-accent hover:shadow-xl hover:-translate-y-1 transition-all flex items-center justify-center gap-2">
+                    Join Next Cohort <ArrowRight className="w-4 h-4" />
+                  </button>
+                </Link>
+                <Link href="/about">
+                  <button className="px-8 py-4 rounded-full bg-accent text-primary-foreground font-semibold shadow-lg shadow-primary/25 hover:bg-[#a5cbe5] hover:shadow-xl hover:-translate-y-1 transition-all flex items-center justify-center gap-2">
+                    Our Vision
+                  </button>
+                </Link>
+              </motion.div>
+            </div>
+
+            <motion.div
+              initial={{ opacity: 0, scale: 0.9 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ delay: 0.2, duration: 0.5 }}
+              className="flex-1 w-full max-w-md lg:max-w-none"
             >
-              <Link href="/programs/noor-within">
-                <button className="px-8 py-4 rounded-full bg-[#a5cbe5] text-primary font-semibold shadow-lg shadow-primary/25 hover:bg-accent hover:shadow-xl hover:-translate-y-1 transition-all flex items-center justify-center gap-2">
-                  Join Next Cohort <ArrowRight className="w-4 h-4" />
-                </button>
-              </Link>
-              <Link href="/about">
-                <button className="px-8 py-4 rounded-full bg-accent text-primary-foreground font-semibold shadow-lg shadow-primary/25 hover:bg-[#a5cbe5] hover:shadow-xl hover:-translate-y-1 transition-all flex items-center justify-center gap-2">
-                  Our Vision
-                </button>
-              </Link>
+              <div className="relative">
+                <div className="absolute inset-0 bg-primary/5 rounded-[3rem] rotate-3 translate-x-4 translate-y-4" />
+                <img 
+                  src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?q=80&w=1200&auto=format&fit=crop" 
+                  alt="Calm morning atmosphere" 
+                  className="relative z-10 rounded-[3rem] shadow-2xl w-full object-cover aspect-[4/5]"
+                />
+              </div>
             </motion.div>
           </div>
         </div>
