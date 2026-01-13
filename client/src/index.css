@@ -9,19 +9,19 @@
     /* Natural, Calm Palette */
     /* Background: Warm Off-White (Cream/Paper) */
     --background: 36 33% 97%; 
-    --foreground: 215 20% 25%; /* Soft Charcoal */
+    --foreground: 206 28% 40%; /* Soft Charcoal */
     
 
     /* Primary: Deep Muted Teal/Blue - Trust & Calm */
-    --primary: 195 35% 38%;
+    --primary: 206 28% 40%;
     --primary-foreground: 0 0% 100%;
 
     /* Secondary: Sage Green - Growth & Nature */
-    --secondary: 150 15% 93%;
-    --secondary-foreground: 155 30% 30%;
+    --secondary: 133 32% 75%;
+    --secondary-foreground: 206 28% 40%;
 
     /* Accent: Muted Gold - Preciousness/Value */
-    --accent: 38 40% 55%;
+    --accent: 38 58% 71%;
     --accent-foreground: 0 0% 100%;
 
     /* Muted elements */
@@ -53,6 +53,9 @@
   h1, h2, h3, h4, h5, h6 {
     @apply font-serif tracking-tight text-primary;
   }
+  /* h2 {
+    @apply font-serif tracking-tight text-accent;
+  } */
 }
 
 @layer utilities {
@@ -64,3 +67,36 @@
     @apply bg-white/80 backdrop-blur-md border border-white/20 shadow-lg;
   }
 }
+
+
+
+/* 
+Primary: Deep Muted Teal/Blue - Trust & Calm
+--primary: 195 35% 38%;
+--primary-foreground: 0 0% 100%;
+
+Secondary: Sage Green - Growth & Nature
+--secondary: 150 15% 93%;
+--secondary-foreground: 155 30% 30%;
+
+Accent: Muted Gold - Preciousness/Value
+--accent: 38 40% 55%;
+--accent-foreground: 0 0% 100%;
+
+Muted elements
+--muted: 36 20% 92%;
+--muted-foreground: 215 10% 45%;
+
+Cards
+--card: 0 0% 100%;
+--card-foreground: 215 20% 25%;
+
+--border: 36 15% 85%;
+--input: 36 15% 85%;
+--ring: 195 35% 38%;
+
+--radius: 0.75rem;
+
+--font-sans: 'DM Sans', sans-serif;
+--font-serif: 'Playfair Display', serif;
+*/
