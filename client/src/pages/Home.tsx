@@ -19,7 +19,7 @@ export default function Home() {
               animate={{ opacity: 1, y: 0 }}
               className="inline-block px-4 py-1.5 rounded-full bg-secondary text-secondary-foreground text-sm font-semibold tracking-wide mb-6"
             >
-              For Parents & Educators
+              XXX
             </motion.span>
             
             <motion.h1 
