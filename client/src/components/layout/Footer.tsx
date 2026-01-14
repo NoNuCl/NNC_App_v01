@@ -7,8 +7,14 @@ export function Footer() {
       <div className="container mx-auto px-6">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
           <div className="col-span-1 md:col-span-2 space-y-6">
-            <Link href="/" className="flex items-center gap-2">
-              <Leaf className="w-6 h-6 text-primary" />
+            <Link href="/" className="flex items-center gap-2 group">
+              <div className="w-12 h-12 bg-primary/10 rounded-full group-hover:bg-primary/20 transition-colors flex items-center justify-center overflow-hidden">
+                <img 
+                  src="/RoundLogoOutline.png" 
+                  alt="Noor Nurturing Club Logo" 
+                  className="w-full h-full object-contain scale-[3.75]"
+                />
+              </div>
               <span className="font-serif text-2xl font-bold text-primary">
                 Noor Nurturing Club
               </span>
