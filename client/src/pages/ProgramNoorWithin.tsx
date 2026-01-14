@@ -173,12 +173,12 @@ export default function ProgramNoorWithin() {
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ delay: 0.2 }}
-            className="relative lg:max-h-[300px]"
+            className="relative lg:h-full lg:min-h-[400px]"
           >
              <img 
               src="https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?q=80&w=1200&auto=format&fit=crop" 
               alt="Calm abstract nature texture" 
-              className="w-full h-[300px] object-cover rounded-[2rem] shadow-xl"
+              className="w-full h-full object-cover rounded-[2rem] shadow-xl"
             />
           </motion.div>
         </div>
