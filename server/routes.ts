@@ -3,10 +3,9 @@ import type { Server } from "http";
 import { storage } from "./storage";
 import { api } from "@shared/routes";
 import { z } from "zod";
-import { COHORTS } from "@shared/schema";
 
 // Hardcoded cohorts for capacity tracking
-const COHORTS = [
+const COHORTS_CONFIG = [
   { id: 'small', capacity: 6 },
   { id: 'medium', capacity: 12 },
   { id: 'large', capacity: 20 },
@@ -19,7 +18,7 @@ export async function registerRoutes(
   app.get("/api/cohorts/status", async (_req, res) => {
     try {
       const status = await Promise.all(
-        COHORTS.map(async (cohort) => {
+        COHORTS_CONFIG.map(async (cohort) => {
           const currentCount = await storage.getCohortCount(cohort.id);
           return {
             id: cohort.id,
@@ -40,7 +39,7 @@ export async function registerRoutes(
       const input = api.leads.create.input.parse(req.body);
       
       if (input.cohortId) {
-        const cohort = COHORTS.find(c => c.id === input.cohortId);
+        const cohort = COHORTS_CONFIG.find(c => c.id === input.cohortId);
         if (cohort) {
           const currentCount = await storage.getCohortCount(input.cohortId);
           if (currentCount >= cohort.capacity) {

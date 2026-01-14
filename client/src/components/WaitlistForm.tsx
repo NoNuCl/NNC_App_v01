@@ -147,11 +147,11 @@ export function WaitlistForm({
                   <FormLabel>Select Cohort Size</FormLabel>
                   <Select onValueChange={field.onChange} value={field.value || undefined}>
                     <FormControl>
-                      <SelectTrigger className="py-6 rounded-xl">
+                      <SelectTrigger className="py-6 rounded-xl bg-white">
                         <SelectValue placeholder="Select a cohort" />
                       </SelectTrigger>
                     </FormControl>
-                    <SelectContent>
+                    <SelectContent className="bg-white z-[9999]">
                       {(localCohorts || []).map((cohort) => {
                         const status = cohortsStatus?.find(s => s.id === cohort.id);
                         return (

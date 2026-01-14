@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useQuery, useMutation } from "@tanstack/react-query";
-import { Lead, COHORTS } from "@shared/schema";
+import { Lead } from "@shared/schema";
 import { apiRequest, queryClient } from "@/lib/queryClient";
 import { 
   Table, 
@@ -13,17 +13,36 @@ import {
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
 import { useToast } from "@/hooks/use-toast";
-import { Loader2, CheckCircle, Mail } from "lucide-react";
+import { Loader2, CheckCircle, Mail, Lock } from "lucide-react";
 
 export default function AdminDashboard() {
+  const [password, setPassword] = useState("");
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
   const { toast } = useToast();
+
+  const handleLogin = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (password === "OK") {
+      setIsAuthenticated(true);
+    } else {
+      toast({
+        variant: "destructive",
+        title: "Access Denied",
+        description: "Incorrect password.",
+      });
+    }
+  };
+
   const { data: leads, isLoading } = useQuery<Lead[]>({
     queryKey: ["/api/admin/leads"],
+    enabled: isAuthenticated,
   });
 
   const { data: cohortsStatus } = useQuery<any[]>({
     queryKey: ["/api/cohorts/status"],
+    enabled: isAuthenticated,
   });
 
   const updateStatusMutation = useMutation({
@@ -36,6 +55,37 @@ export default function AdminDashboard() {
       toast({ title: "Status Updated" });
     }
   });
+
+  if (!isAuthenticated) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-secondary/10 px-6">
+        <Card className="w-full max-w-md shadow-2xl border-primary/10">
+          <CardHeader className="text-center">
+            <div className="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
+              <Lock className="w-6 h-6 text-primary" />
+            </div>
+            <CardTitle className="text-2xl font-serif">Admin Access</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <form onSubmit={handleLogin} className="space-y-4">
+              <div className="space-y-2">
+                <Input
+                  type="password"
+                  placeholder="Enter password"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  className="py-6 text-center text-lg tracking-widest"
+                />
+              </div>
+              <Button type="submit" className="w-full py-6 text-lg font-bold">
+                Login
+              </Button>
+            </form>
+          </CardContent>
+        </Card>
+      </div>
+    );
+  }
 
   if (isLoading) return <div className="flex justify-center p-20"><Loader2 className="animate-spin" /></div>;
 
