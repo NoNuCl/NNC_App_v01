@@ -21,11 +21,11 @@ const programs = [
   },
   {
     id: "ramadan",
-    title: "Ramadan Reflections",
-    status: "Seasonal",
-    desc: "Special short courses designed to maximize the spiritual benefits of the holy month.",
+    title: "Ramadan Program",
+    status: "Enrolling Now",
+    desc: "Specialized program designed to enrich your spiritual journey during the blessed month of Ramadan.",
     color: "bg-accent text-white",
-    link: null
+    link: "/programs/ramadan"
   }
 ];
 
