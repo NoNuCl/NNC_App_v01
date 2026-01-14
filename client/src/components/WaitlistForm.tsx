@@ -35,11 +35,11 @@ export function WaitlistForm({ programInterest = "general", showCohortSelection 
     defaultValues: {
       parentName: "",
       email: "",
-      childAge: undefined,
+      childAge: undefined as any,
       phone: "",
       message: "",
       programInterest,
-      cohortId: undefined,
+      cohortId: undefined as any,
     },
   });
 
@@ -83,7 +83,7 @@ export function WaitlistForm({ programInterest = "general", showCohortSelection 
                 <FormItem>
                   <FormLabel>Parent's Name</FormLabel>
                   <FormControl>
-                    <Input placeholder="e.g. Sarah Khan" {...field} />
+                    <Input placeholder="e.g. Sarah Khan" {...field} value={field.value || ""} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -96,7 +96,7 @@ export function WaitlistForm({ programInterest = "general", showCohortSelection 
                 <FormItem>
                   <FormLabel>Email Address</FormLabel>
                   <FormControl>
-                    <Input type="email" placeholder="sarah@example.com" {...field} />
+                    <Input type="email" placeholder="sarah@example.com" {...field} value={field.value || ""} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -112,7 +112,7 @@ export function WaitlistForm({ programInterest = "general", showCohortSelection 
                 <FormItem>
                   <FormLabel>WhatsApp Number</FormLabel>
                   <FormControl>
-                    <Input placeholder="+92 300 1234567" {...field} />
+                    <Input placeholder="+92 300 1234567" {...field} value={field.value || ""} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -129,7 +129,8 @@ export function WaitlistForm({ programInterest = "general", showCohortSelection 
                       type="number" 
                       placeholder="e.g. 10" 
                       {...field} 
-                      onChange={(e) => field.onChange(parseInt(e.target.value))}
+                      value={field.value ?? ""}
+                      onChange={(e) => field.onChange(e.target.value === "" ? undefined : parseInt(e.target.value))}
                     />
                   </FormControl>
                   <FormMessage />
@@ -145,7 +146,7 @@ export function WaitlistForm({ programInterest = "general", showCohortSelection 
               render={({ field }) => (
                 <FormItem>
                   <FormLabel>Select Cohort Size</FormLabel>
-                  <Select onValueChange={field.onChange} value={field.value}>
+                  <Select onValueChange={field.onChange} value={field.value || undefined}>
                     <FormControl>
                       <SelectTrigger className="py-6 rounded-xl">
                         <SelectValue placeholder="Select a cohort" />
@@ -180,6 +181,7 @@ export function WaitlistForm({ programInterest = "general", showCohortSelection 
                     placeholder="Anything else you'd like to share?" 
                     className="resize-none rounded-xl"
                     {...field} 
+                    value={field.value || ""}
                   />
                 </FormControl>
                 <FormMessage />
