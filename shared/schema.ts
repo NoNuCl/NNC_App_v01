@@ -15,18 +15,26 @@ export const leads = pgTable("leads", {
   createdAt: timestamp("created_at").defaultNow().notNull(),
 });
 
-// Create base schema first
 export const insertLeadSchema = createInsertSchema(leads, {
   email: z.string().email("Invalid email address"),
   childAge: z.number().min(1, "Age is required"),
   parentName: z.string().min(2, "Name is required"),
   phone: z.string().min(5, "Phone number is required"),
+  cohortId: z.string().min(1, "Please select a cohort size"),
 }).omit({ id: true, createdAt: true, status: true });
 
 export type Lead = typeof leads.$inferSelect;
 export type InsertLead = z.infer<typeof insertLeadSchema>;
 
-export const COHORTS = [
+export interface CohortDefinition {
+  id: string;
+  name: string;
+  price: string;
+  capacity: number;
+  offerings: string[];
+}
+
+export const COHORTS: CohortDefinition[] = [
   { 
     id: 'small', 
     name: 'Small Cohort (6)', 
@@ -48,4 +56,4 @@ export const COHORTS = [
     capacity: 20,
     offerings: ["4 Live Sessions (90 mins each)", "Digital Workbook", "Weekly Parent Summary"]
   },
-] as const;
+];

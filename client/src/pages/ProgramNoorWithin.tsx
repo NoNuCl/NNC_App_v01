@@ -14,6 +14,37 @@ interface CohortStatus {
   isFull: boolean;
 }
 
+const getGridClass = (count: number) => {
+  if (count === 1) return "grid-cols-1 max-w-2xl mx-auto";
+  if (count === 2) return "grid-cols-1 md:grid-cols-2 max-w-4xl mx-auto";
+  if (count === 3) return "grid-cols-1 md:grid-cols-3";
+  // 4 items: 2 side by side, 2 below
+  if (count === 4) return "grid-cols-1 md:grid-cols-2 max-w-4xl mx-auto";
+  // 5 items: 2 side by side, 3 below (handled by flex-wrap or custom grid)
+  return "grid-cols-1 md:grid-cols-2 lg:grid-cols-3";
+};
+
+// For the specific 5-item logic: 2 top, 3 bottom
+const FlexibleGrid = ({ children, count }: { children: React.ReactNode[], count: number }) => {
+  if (count === 5) {
+    return (
+      <div className="space-y-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+          {children.slice(0, 2)}
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          {children.slice(2)}
+        </div>
+      </div>
+    );
+  }
+  return (
+    <div className={`grid gap-8 ${getGridClass(count)}`}>
+      {children}
+    </div>
+  );
+};
+
 export default function ProgramNoorWithin() {
   const { data: cohortsStatus } = useQuery<CohortStatus[]>({
     queryKey: ["/api/cohorts/status"],
@@ -117,45 +148,45 @@ export default function ProgramNoorWithin() {
         </div>
 
         {/* Detailed Description */}
-        <div className="max-w-4xl mx-auto mb-24">
+        <div className="max-w-6xl mx-auto mb-24">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             className="prose prose-lg max-w-none text-muted-foreground"
           >
-            <h2 className="text-3xl font-serif font-bold text-primary mb-6">About the Program</h2>
-            <p className="mb-6 leading-relaxed">
+            <h2 className="text-3xl font-serif font-bold text-primary mb-6 text-center">About the Program</h2>
+            <p className="mb-12 leading-relaxed text-center max-w-3xl mx-auto">
               The "Noor Within" workshop is more than just an educational program; it is a journey of self-discovery and emotional literacy. In a world that often feels overwhelming, we provide young girls with a safe, faith-centered space to explore their inner landscape.
             </p>
             
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mt-12">
+            <FlexibleGrid count={descriptionBlocks.length}>
               {descriptionBlocks.map((block, idx) => (
-                <div key={idx} className="bg-secondary/30 p-8 rounded-2xl border border-secondary/50">
+                <div key={idx} className="bg-secondary/30 p-8 rounded-2xl border border-secondary/50 h-full">
                   <h3 className="text-xl font-bold text-primary mb-4">{block.title}</h3>
                   <p className="text-base leading-relaxed">{block.content}</p>
                 </div>
               ))}
-            </div>
+            </FlexibleGrid>
 
-            <div className="mt-12 space-y-4">
-              <h3 className="text-2xl font-serif font-bold text-primary">Key Benefits</h3>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="mt-20">
+              <h3 className="text-2xl font-serif font-bold text-primary mb-8 text-center">Key Benefits</h3>
+              <FlexibleGrid count={benefits.length}>
                 {benefits.map((benefit, idx) => (
-                  <div key={idx} className="flex items-start gap-3 bg-white p-4 rounded-xl shadow-sm border border-border">
+                  <div key={idx} className="flex items-start gap-3 bg-white p-6 rounded-xl shadow-sm border border-border h-full">
                     <Check className="w-5 h-5 text-accent mt-1 shrink-0" />
-                    <span>{benefit}</span>
+                    <span className="text-foreground">{benefit}</span>
                   </div>
                 ))}
-              </div>
+              </FlexibleGrid>
             </div>
           </motion.div>
         </div>
 
         {/* Curriculum */}
-        <div className="mb-24 max-w-4xl mx-auto">
+        <div className="mb-24 max-w-6xl mx-auto">
           <h2 className="text-3xl font-serif font-bold text-primary text-center mb-12">Program Curriculum</h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <FlexibleGrid count={curriculum.length}>
             {curriculum.map((item, idx) => (
               <motion.div 
                 key={idx}
@@ -163,26 +194,26 @@ export default function ProgramNoorWithin() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: idx * 0.1 }}
-                className="bg-white p-8 rounded-2xl shadow-sm border border-border hover:border-accent/50 transition-colors"
+                className="bg-white p-8 rounded-2xl shadow-sm border border-border hover:border-accent/50 transition-colors h-full"
               >
                 <div className="text-accent font-bold text-lg mb-2">0{idx + 1}</div>
                 <h3 className="text-xl font-bold text-foreground mb-3">{item.title}</h3>
                 <p className="text-muted-foreground leading-relaxed">{item.desc}</p>
               </motion.div>
             ))}
-          </div>
+          </FlexibleGrid>
         </div>
 
         {/* Pricing & Cohort Size */}
-        <div className="mb-24">
+        <div className="mb-24 max-w-6xl mx-auto">
           <h2 className="text-3xl font-serif font-bold text-primary text-center mb-12">Choose Your Cohort Size</h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+          <FlexibleGrid count={COHORTS.length}>
             {COHORTS.map((cohort, idx) => {
               const status = cohortsStatus?.find(s => s.id === cohort.id);
               return (
                 <div 
                   key={cohort.id} 
-                  className={`relative bg-white rounded-2xl p-8 border ${cohort.id === 'small' ? 'border-accent shadow-xl scale-105 z-10' : 'border-border shadow-sm'} ${status?.isFull ? 'opacity-60' : ''}`}
+                  className={`relative bg-white rounded-2xl p-8 border h-full flex flex-col ${cohort.id === 'small' ? 'border-accent shadow-xl scale-105 z-10' : 'border-border shadow-sm'} ${status?.isFull ? 'opacity-60' : ''}`}
                 >
                   {cohort.id === 'small' && (
                     <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-accent text-white px-4 py-1 rounded-full text-sm font-bold">
@@ -191,26 +222,27 @@ export default function ProgramNoorWithin() {
                   )}
                   <h3 className="text-xl font-bold text-primary mb-2">{cohort.name}</h3>
                   <div className="text-3xl font-serif font-bold text-foreground mb-4">{cohort.price} PKR</div>
-                  <p className="text-muted-foreground mb-8 pb-8 border-b">
+                  <div className="text-muted-foreground mb-8 pb-8 border-b">
                     {status?.isFull ? (
                       <span className="text-destructive font-semibold text-sm">This cohort is currently full</span>
                     ) : (
                       <span>Spots available ({cohort.capacity - (status?.currentCount || 0)} remaining)</span>
                     )}
-                  </p>
-                  <ul className="space-y-3 mb-8">
+                  </div>
+                  <ul className="space-y-3 mb-8 flex-grow">
                     {cohort.offerings.map((offering, oIdx) => (
-                      <li key={oIdx} className="flex items-center gap-2 text-sm text-foreground">
-                        <Check className="w-4 h-4 text-secondary-foreground" /> {offering}
+                      <li key={oIdx} className="flex items-start gap-2 text-sm text-foreground">
+                        <Check className="w-4 h-4 text-secondary-foreground mt-0.5 shrink-0" /> 
+                        <span>{offering}</span>
                       </li>
                     ))}
                   </ul>
                 </div>
               );
             })}
-          </div>
+          </FlexibleGrid>
 
-          <div className="bg-primary/5 p-8 rounded-2xl border border-primary/10 max-w-4xl mx-auto">
+          <div className="bg-primary/5 p-8 rounded-2xl border border-primary/10 max-w-4xl mx-auto mt-20">
             <h3 className="font-serif text-2xl font-bold text-primary mb-4">Registration Process</h3>
             <p className="text-muted-foreground text-lg leading-relaxed mb-6">
               1. Fill the registration form below.<br/>
