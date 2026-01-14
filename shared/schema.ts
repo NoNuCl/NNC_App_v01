@@ -6,13 +6,13 @@ export const leads = pgTable("leads", {
   id: serial("id").primaryKey(),
   parentName: text("parent_name").notNull(),
   email: text("email").notNull(),
-  childAge: integer("child_age").notNull(),
-  phone: text("phone").notNull(),
+  childAge: integer("child_age"),
+  phone: text("phone"),
   message: text("message"),
-  programInterest: text("program_interest").default("general").notNull(),
-  cohortId: text("cohort_id").notNull(),
-  status: text("status").default("pending").notNull(),
-  createdAt: timestamp("created_at").defaultNow().notNull(),
+  programInterest: text("program_interest").default("general"),
+  cohortId: text("cohort_id"),
+  status: text("status").default("pending"),
+  createdAt: timestamp("created_at").defaultNow(),
 });
 
 export const insertLeadSchema = createInsertSchema(leads, {
