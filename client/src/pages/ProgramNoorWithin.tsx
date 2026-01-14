@@ -5,12 +5,14 @@ import { WaitlistForm } from "@/components/WaitlistForm";
 import { useQuery } from "@tanstack/react-query";
 
 // Cohort definitions managed locally on the page
+// Status options: 'open', 'full', 'closed', 'coming_soon'
 const COHORTS = [
   { 
     id: 'small', 
     name: 'Small Cohort (6)', 
     price: '17,500', 
     capacity: 6,
+    status: 'open',
     offerings: ["4 Live Sessions (90 mins each)", "Printed Workbook Delivered", "Physical Resource Kit", "Weekly Parent Summary"]
   },
   { 
@@ -18,6 +20,7 @@ const COHORTS = [
     name: 'Medium Cohort (12)', 
     price: '12,000', 
     capacity: 12,
+    status: 'coming_soon',
     offerings: ["4 Live Sessions (90 mins each)", "Digital Workbook", "Resource Checklist", "Weekly Parent Summary"]
   },
   { 
@@ -25,6 +28,7 @@ const COHORTS = [
     name: 'Large Cohort (20+)', 
     price: '6,000', 
     capacity: 20,
+    status: 'closed',
     offerings: ["4 Live Sessions (90 mins each)", "Digital Workbook", "Weekly Parent Summary"]
   },
 ];
@@ -64,6 +68,13 @@ const FlexibleGrid = ({ children, count }: { children: React.ReactNode[], count:
       {children}
     </div>
   );
+};
+
+const getStatusDisplay = (cohortStatus: string, isFull: boolean) => {
+  if (cohortStatus === 'closed') return { text: "Registrations Closed", color: "text-destructive", bg: "bg-destructive/10" };
+  if (cohortStatus === 'coming_soon') return { text: "Coming Soon", color: "text-accent", bg: "bg-accent/10" };
+  if (isFull || cohortStatus === 'full') return { text: "Cohort Full", color: "text-orange-600", bg: "bg-orange-50" };
+  return { text: "Registrations Open", color: "text-green-600", bg: "bg-green-50" };
 };
 
 export default function ProgramNoorWithin() {
@@ -230,24 +241,35 @@ export default function ProgramNoorWithin() {
           <h2 className="text-3xl font-serif font-bold text-primary text-center mb-12">Choose Your Cohort Size</h2>
           <FlexibleGrid count={COHORTS.length}>
             {COHORTS.map((cohort, idx) => {
-              const status = cohortsStatus?.find(s => s.id === cohort.id);
+              const statusData = cohortsStatus?.find(s => s.id === cohort.id);
+              const isFull = statusData?.isFull || false;
+              const display = getStatusDisplay(cohort.status, isFull);
+              const isDisabled = cohort.status === 'closed' || cohort.status === 'coming_soon' || isFull;
+
               return (
                 <div 
                   key={cohort.id} 
-                  className={`relative bg-white rounded-2xl p-8 border h-full flex flex-col ${cohort.id === 'small' ? 'border-accent shadow-xl scale-105 z-10' : 'border-border shadow-sm'} ${status?.isFull ? 'opacity-60' : ''}`}
+                  className={`relative bg-white rounded-2xl p-8 border h-full flex flex-col transition-all ${cohort.id === 'small' && !isDisabled ? 'border-accent shadow-xl scale-105 z-10' : 'border-border shadow-sm'} ${isDisabled ? 'opacity-75 grayscale-[0.5]' : ''}`}
                 >
-                  {cohort.id === 'small' && (
+                  {cohort.id === 'small' && !isDisabled && (
                     <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-accent text-white px-4 py-1 rounded-full text-sm font-bold">
                       Most Popular
                     </div>
                   )}
+                  
+                  <div className="mb-4">
+                    <span className={`inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider ${display.bg} ${display.color}`}>
+                      {display.text}
+                    </span>
+                  </div>
+
                   <h3 className="text-xl font-bold text-primary mb-2">{cohort.name}</h3>
                   <div className="text-3xl font-serif font-bold text-foreground mb-4">{cohort.price} PKR</div>
                   <div className="text-muted-foreground mb-8 pb-8 border-b">
-                    {status?.isFull ? (
-                      <span className="text-destructive font-semibold text-sm">This cohort is currently full</span>
+                    {cohort.status === 'open' && !isFull ? (
+                      <span>Spots available ({cohort.capacity - (statusData?.currentCount || 0)} remaining)</span>
                     ) : (
-                      <span>Spots available ({cohort.capacity - (status?.currentCount || 0)} remaining)</span>
+                      <span className="italic">{display.text}</span>
                     )}
                   </div>
                   <ul className="space-y-3 mb-8 flex-grow">
@@ -268,7 +290,7 @@ export default function ProgramNoorWithin() {
             <p className="text-muted-foreground text-lg leading-relaxed mb-6">
               1. Fill the application form below.<br/>
               2. Receive registration/payment details via email.<br/>
-              3. Successful registration will receive workshop materials.
+              3. Upon successful registration, participants will receive workshop materials.
             </p>
             <div className="pt-6 border-t border-primary/10">
               <h4 className="font-bold text-primary mb-2">Sibling Discount</h4>

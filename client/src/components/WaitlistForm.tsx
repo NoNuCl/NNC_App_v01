@@ -14,7 +14,7 @@ import { Loader2 } from "lucide-react";
 interface WaitlistFormProps {
   programInterest?: string;
   showCohortSelection?: boolean;
-  cohorts?: Array<{ id: string; name: string }>;
+  cohorts?: Array<{ id: string; name: string; status?: string }>;
 }
 
 export function WaitlistForm({ 
@@ -153,14 +153,24 @@ export function WaitlistForm({
                     </FormControl>
                     <SelectContent className="bg-white z-[9999]">
                       {(localCohorts || []).map((cohort) => {
-                        const status = cohortsStatus?.find(s => s.id === cohort.id);
+                        const statusData = cohortsStatus?.find(s => s.id === cohort.id);
+                        const isFull = statusData?.isFull || false;
+                        const isClosed = cohort.status === 'closed';
+                        const isComingSoon = cohort.status === 'coming_soon';
+                        const isDisabled = isFull || isClosed || isComingSoon;
+
+                        let label = cohort.name;
+                        if (isFull) label += " (Full)";
+                        else if (isClosed) label += " (Closed)";
+                        else if (isComingSoon) label += " (Coming Soon)";
+
                         return (
                           <SelectItem 
                             key={cohort.id} 
                             value={cohort.id}
-                            disabled={status?.isFull}
+                            disabled={isDisabled}
                           >
-                            {cohort.name} {status?.isFull ? "(Full)" : ""}
+                            {label}
                           </SelectItem>
                         );
                       })}
