@@ -1,6 +1,6 @@
 import { Link } from "wouter";
 import { motion } from "framer-motion";
-import { Check, Calendar, Clock, Users, ArrowLeft } from "lucide-react";
+import { Check, Calendar, Clock, Users, ArrowLeft, Award } from "lucide-react";
 import { WaitlistForm } from "@/components/WaitlistForm";
 import { useQuery } from "@tanstack/react-query";
 
@@ -152,19 +152,25 @@ export default function ProgramNoorWithin() {
                 <div className="p-2 rounded-lg bg-secondary text-secondary-foreground">
                   <Clock className="w-5 h-5" />
                 </div>
-                4 Weeks (90 mins/session)
+                4 Weeks
               </div>
               <div className="flex items-center gap-2 text-foreground font-medium">
                 <div className="p-2 rounded-lg bg-secondary text-secondary-foreground">
                   <Users className="w-5 h-5" />
                 </div>
-                Ages 8-13
+                Girls Ages 8-13
               </div>
               <div className="flex items-center gap-2 text-foreground font-medium">
                 <div className="p-2 rounded-lg bg-secondary text-secondary-foreground">
                   <Calendar className="w-5 h-5" />
                 </div>
                 Online (Zoom)
+              </div>
+              <div className="flex items-center gap-2 text-foreground font-medium">
+                <div className="p-2 rounded-lg bg-secondary text-secondary-foreground">
+                  <Award className="w-5 h-5" />
+                </div>
+                Ceritificate
               </div>
             </div>
           </motion.div>
@@ -173,7 +179,7 @@ export default function ProgramNoorWithin() {
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ delay: 0.2 }}
-            className="relative lg:h-[320px]"
+            className="relative lg:h-[425px]"
           >
              <img 
               src="https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?q=80&w=1200&auto=format&fit=crop" 
