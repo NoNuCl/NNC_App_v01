@@ -13,6 +13,7 @@ const COHORTS = [
     price: '17,500', 
     capacity: 6,
     status: 'open',
+    isPopular: true,
     offerings: ["4 Live Sessions (90 mins each)", "Printed Workbook Delivered", "Physical Resource Kit", "Weekly Parent Summary"]
   },
   { 
@@ -21,6 +22,7 @@ const COHORTS = [
     price: '12,000', 
     capacity: 12,
     status: 'coming_soon',
+    isPopular: false,
     offerings: ["4 Live Sessions (90 mins each)", "Digital Workbook", "Resource Checklist", "Weekly Parent Summary"]
   },
   { 
@@ -29,6 +31,7 @@ const COHORTS = [
     price: '6,000', 
     capacity: 20,
     status: 'closed',
+    isPopular: false,
     offerings: ["4 Live Sessions (90 mins each)", "Digital Workbook", "Weekly Parent Summary"]
   },
 ];
@@ -70,6 +73,7 @@ const FlexibleGrid = ({ children, count }: { children: React.ReactNode[], count:
   );
 };
 
+// Update these styles to change the look of the status badges
 const getStatusDisplay = (cohortStatus: string, isFull: boolean) => {
   if (cohortStatus === 'closed') return { text: "Registrations Closed", color: "text-destructive", bg: "bg-destructive/10" };
   if (cohortStatus === 'coming_soon') return { text: "Coming Soon", color: "text-accent", bg: "bg-accent/10" };
@@ -249,9 +253,9 @@ export default function ProgramNoorWithin() {
               return (
                 <div 
                   key={cohort.id} 
-                  className={`relative bg-white rounded-2xl p-8 border h-full flex flex-col transition-all ${cohort.id === 'small' && !isDisabled ? 'border-accent shadow-xl scale-105 z-10' : 'border-border shadow-sm'} ${isDisabled ? 'opacity-75 grayscale-[0.5]' : ''}`}
+                  className={`relative bg-white rounded-2xl p-8 border h-full flex flex-col transition-all ${cohort.isPopular && !isDisabled ? 'border-accent shadow-xl scale-105 z-10' : 'border-border shadow-sm'} ${isDisabled ? 'opacity-75 grayscale-[0.5]' : ''}`}
                 >
-                  {cohort.id === 'small' && !isDisabled && (
+                  {cohort.isPopular && !isDisabled && (
                     <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-accent text-white px-4 py-1 rounded-full text-sm font-bold">
                       Most Popular
                     </div>
