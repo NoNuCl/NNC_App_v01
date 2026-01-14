@@ -9,6 +9,8 @@ import { eq, count } from "drizzle-orm";
 export interface IStorage {
   createLead(lead: InsertLead): Promise<Lead>;
   getCohortCount(cohortId: string): Promise<number>;
+  getAllLeads(): Promise<Lead[]>;
+  updateLeadStatus(id: number, status: string): Promise<Lead>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -23,6 +25,19 @@ export class DatabaseStorage implements IStorage {
       .from(leads)
       .where(eq(leads.cohortId, cohortId));
     return Number(result.value);
+  }
+
+  async getAllLeads(): Promise<Lead[]> {
+    return await db.select().from(leads).orderBy(leads.createdAt);
+  }
+
+  async updateLeadStatus(id: number, status: string): Promise<Lead> {
+    const [lead] = await db
+      .update(leads)
+      .set({ status })
+      .where(eq(leads.id, id))
+      .returning();
+    return lead;
   }
 }
 

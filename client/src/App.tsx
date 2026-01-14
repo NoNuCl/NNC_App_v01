@@ -10,6 +10,7 @@ import ProgramNoorWithin from "@/pages/ProgramNoorWithin";
 import Programs from "@/pages/Programs";
 import About from "@/pages/About";
 import Contact from "@/pages/Contact";
+import AdminDashboard from "@/pages/AdminDashboard";
 
 function Router() {
   return (
@@ -19,6 +20,7 @@ function Router() {
       <Route path="/programs/noor-within" component={ProgramNoorWithin} />
       <Route path="/about" component={About} />
       <Route path="/contact" component={Contact} />
+      <Route path="/admin" component={AdminDashboard} />
       <Route component={NotFound} />
     </Switch>
   );

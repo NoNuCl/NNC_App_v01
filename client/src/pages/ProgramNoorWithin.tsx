@@ -1,8 +1,9 @@
-import { Link, useLocation } from "wouter";
+import { Link } from "wouter";
 import { motion } from "framer-motion";
 import { Check, Calendar, Clock, Users, ArrowLeft } from "lucide-react";
 import { WaitlistForm } from "@/components/WaitlistForm";
 import { useQuery } from "@tanstack/react-query";
+import { COHORTS } from "@shared/schema";
 
 interface CohortStatus {
   id: string;
@@ -14,9 +15,28 @@ interface CohortStatus {
 }
 
 export default function ProgramNoorWithin() {
-  const { data: cohorts } = useQuery<CohortStatus[]>({
+  const { data: cohortsStatus } = useQuery<CohortStatus[]>({
     queryKey: ["/api/cohorts/status"],
   });
+
+  const descriptionBlocks = [
+    {
+      title: "Why Emotional Literacy?",
+      content: "Understanding emotions is the first step toward resilience. By naming their feelings and understanding their purpose, girls learn that every emotion is a gift from Allah, designed to help them navigate life."
+    },
+    {
+      title: "Faith-Centered Approach",
+      content: "We integrate Islamic concepts like Sabr (patience), Shukr (gratitude), and Dua (supplication) into modern psychological frameworks, creating a holistic toolkit for mental and spiritual well-being."
+    }
+  ];
+
+  const benefits = [
+    "Develop a healthy vocabulary for complex emotions",
+    "Learn practical calming techniques rooted in Sunnah",
+    "Build confidence and positive self-identity",
+    "Connect with a supportive community of peers",
+    "Understand the 90-minute flow of interactive learning"
+  ];
 
   const curriculum = [
     {
@@ -65,7 +85,7 @@ export default function ProgramNoorWithin() {
                 <div className="p-2 rounded-lg bg-secondary text-secondary-foreground">
                   <Clock className="w-5 h-5" />
                 </div>
-                4 Weeks
+                4 Weeks (90 mins/session)
               </div>
               <div className="flex items-center gap-2 text-foreground font-medium">
                 <div className="p-2 rounded-lg bg-secondary text-secondary-foreground">
@@ -108,40 +128,26 @@ export default function ProgramNoorWithin() {
             <p className="mb-6 leading-relaxed">
               The "Noor Within" workshop is more than just an educational program; it is a journey of self-discovery and emotional literacy. In a world that often feels overwhelming, we provide young girls with a safe, faith-centered space to explore their inner landscape.
             </p>
+            
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mt-12">
-              <div className="bg-secondary/30 p-8 rounded-2xl border border-secondary/50">
-                <h3 className="text-xl font-bold text-primary mb-4">Why Emotional Literacy?</h3>
-                <p className="text-base leading-relaxed">
-                  Understanding emotions is the first step toward resilience. By naming their feelings and understanding their purpose, girls learn that every emotion is a gift from Allah, designed to help them navigate life.
-                </p>
-              </div>
-              <div className="bg-secondary/30 p-8 rounded-2xl border border-secondary/50">
-                <h3 className="text-xl font-bold text-primary mb-4">Faith-Centered Approach</h3>
-                <p className="text-base leading-relaxed">
-                  We integrate Islamic concepts like Sabr (patience), Shukr (gratitude), and Dua (supplication) into modern psychological frameworks, creating a holistic toolkit for mental and spiritual well-being.
-                </p>
-              </div>
+              {descriptionBlocks.map((block, idx) => (
+                <div key={idx} className="bg-secondary/30 p-8 rounded-2xl border border-secondary/50">
+                  <h3 className="text-xl font-bold text-primary mb-4">{block.title}</h3>
+                  <p className="text-base leading-relaxed">{block.content}</p>
+                </div>
+              ))}
             </div>
+
             <div className="mt-12 space-y-4">
               <h3 className="text-2xl font-serif font-bold text-primary">Key Benefits</h3>
-              <ul className="grid grid-cols-1 md:grid-cols-2 gap-4 list-none p-0">
-                <li className="flex items-start gap-3 bg-white p-4 rounded-xl shadow-sm border border-border">
-                  <Check className="w-5 h-5 text-accent mt-1 shrink-0" />
-                  <span>Develop a healthy vocabulary for complex emotions</span>
-                </li>
-                <li className="flex items-start gap-3 bg-white p-4 rounded-xl shadow-sm border border-border">
-                  <Check className="w-5 h-5 text-accent mt-1 shrink-0" />
-                  <span>Learn practical calming techniques rooted in Sunnah</span>
-                </li>
-                <li className="flex items-start gap-3 bg-white p-4 rounded-xl shadow-sm border border-border">
-                  <Check className="w-5 h-5 text-accent mt-1 shrink-0" />
-                  <span>Build confidence and positive self-identity</span>
-                </li>
-                <li className="flex items-start gap-3 bg-white p-4 rounded-xl shadow-sm border border-border">
-                  <Check className="w-5 h-5 text-accent mt-1 shrink-0" />
-                  <span>Connect with a supportive community of peers</span>
-                </li>
-              </ul>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {benefits.map((benefit, idx) => (
+                  <div key={idx} className="flex items-start gap-3 bg-white p-4 rounded-xl shadow-sm border border-border">
+                    <Check className="w-5 h-5 text-accent mt-1 shrink-0" />
+                    <span>{benefit}</span>
+                  </div>
+                ))}
+              </div>
             </div>
           </motion.div>
         </div>
@@ -171,45 +177,52 @@ export default function ProgramNoorWithin() {
         <div className="mb-24">
           <h2 className="text-3xl font-serif font-bold text-primary text-center mb-12">Choose Your Cohort Size</h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
-            {cohorts?.map((cohort, idx) => (
-              <div 
-                key={cohort.id} 
-                className={`relative bg-white rounded-2xl p-8 border ${cohort.id === 'small' ? 'border-accent shadow-xl scale-105 z-10' : 'border-border shadow-sm'} ${cohort.isFull ? 'opacity-60' : ''}`}
-              >
-                {cohort.id === 'small' && (
-                  <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-accent text-white px-4 py-1 rounded-full text-sm font-bold">
-                    Most Popular
-                  </div>
-                )}
-                <h3 className="text-xl font-bold text-primary mb-2">{cohort.name}</h3>
-                <div className="text-3xl font-serif font-bold text-foreground mb-4">{cohort.price} PKR</div>
-                <p className="text-muted-foreground mb-8 pb-8 border-b">
-                  {cohort.isFull ? (
-                    <span className="text-destructive font-semibold text-sm">This cohort is currently full</span>
-                  ) : (
-                    <span>Limited spots available ({cohort.capacity - cohort.currentCount} remaining)</span>
+            {COHORTS.map((cohort, idx) => {
+              const status = cohortsStatus?.find(s => s.id === cohort.id);
+              return (
+                <div 
+                  key={cohort.id} 
+                  className={`relative bg-white rounded-2xl p-8 border ${cohort.id === 'small' ? 'border-accent shadow-xl scale-105 z-10' : 'border-border shadow-sm'} ${status?.isFull ? 'opacity-60' : ''}`}
+                >
+                  {cohort.id === 'small' && (
+                    <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-accent text-white px-4 py-1 rounded-full text-sm font-bold">
+                      Most Popular
+                    </div>
                   )}
-                </p>
-                <ul className="space-y-3 mb-8">
-                  <li className="flex items-center gap-2 text-sm text-foreground">
-                    <Check className="w-4 h-4 text-secondary-foreground" /> 4 Live Sessions
-                  </li>
-                  <li className="flex items-center gap-2 text-sm text-foreground">
-                    <Check className="w-4 h-4 text-secondary-foreground" /> Digital Workbook
-                  </li>
-                  <li className="flex items-center gap-2 text-sm text-foreground">
-                    <Check className="w-4 h-4 text-secondary-foreground" /> Parent Summary
-                  </li>
-                </ul>
-              </div>
-            ))}
+                  <h3 className="text-xl font-bold text-primary mb-2">{cohort.name}</h3>
+                  <div className="text-3xl font-serif font-bold text-foreground mb-4">{cohort.price} PKR</div>
+                  <p className="text-muted-foreground mb-8 pb-8 border-b">
+                    {status?.isFull ? (
+                      <span className="text-destructive font-semibold text-sm">This cohort is currently full</span>
+                    ) : (
+                      <span>Spots available ({cohort.capacity - (status?.currentCount || 0)} remaining)</span>
+                    )}
+                  </p>
+                  <ul className="space-y-3 mb-8">
+                    {cohort.offerings.map((offering, oIdx) => (
+                      <li key={oIdx} className="flex items-center gap-2 text-sm text-foreground">
+                        <Check className="w-4 h-4 text-secondary-foreground" /> {offering}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              );
+            })}
           </div>
 
           <div className="bg-primary/5 p-8 rounded-2xl border border-primary/10 max-w-4xl mx-auto">
-            <h3 className="font-serif text-2xl font-bold text-primary mb-4">Sibling Discount</h3>
-            <p className="text-muted-foreground text-lg leading-relaxed">
-              Register two or more siblings and receive a <span className="font-bold text-accent">25% discount</span> on the second registration.
+            <h3 className="font-serif text-2xl font-bold text-primary mb-4">Registration Process</h3>
+            <p className="text-muted-foreground text-lg leading-relaxed mb-6">
+              1. Fill the registration form below.<br/>
+              2. Receive payment details via email.<br/>
+              3. Share payment proof to confirm your spot.
             </p>
+            <div className="pt-6 border-t border-primary/10">
+              <h4 className="font-bold text-primary mb-2">Sibling Discount</h4>
+              <p className="text-muted-foreground">
+                Register two or more siblings and receive a <span className="font-bold text-accent">25% discount</span> on the second registration.
+              </p>
+            </div>
           </div>
         </div>
 

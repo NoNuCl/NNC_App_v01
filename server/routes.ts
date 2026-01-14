@@ -59,5 +59,17 @@ export async function registerRoutes(
     }
   });
 
+  app.get("/api/admin/leads", async (_req, res) => {
+    const leads = await storage.getAllLeads();
+    res.json(leads);
+  });
+
+  app.patch("/api/admin/leads/:id", async (req, res) => {
+    const id = parseInt(req.params.id);
+    const { status } = req.body;
+    const lead = await storage.updateLeadStatus(id, status);
+    res.json(lead);
+  });
+
   return httpServer;
 }
