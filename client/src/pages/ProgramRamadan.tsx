@@ -1,6 +1,6 @@
 import { Link } from "wouter";
 import { motion } from "framer-motion";
-import { Check, Calendar, Clock, Users, ArrowLeft } from "lucide-react";
+import { Check, Calendar, Clock, Users, ArrowLeft, Award } from "lucide-react";
 import { WaitlistForm } from "@/components/WaitlistForm";
 import { useQuery } from "@tanstack/react-query";
 
@@ -147,13 +147,19 @@ export default function ProgramRamadan() {
                 <div className="p-2 rounded-lg bg-secondary text-secondary-foreground">
                   <Users className="w-5 h-5" />
                 </div>
-                All Ages Welcome
+                Girls Ages 8-13
               </div>
               <div className="flex items-center gap-2 text-foreground font-medium">
                 <div className="p-2 rounded-lg bg-secondary text-secondary-foreground">
                   <Calendar className="w-5 h-5" />
                 </div>
                 Online (Zoom)
+              </div>
+              <div className="flex items-center gap-2 text-foreground font-medium">
+                <div className="p-2 rounded-lg bg-secondary text-secondary-foreground">
+                  <Award className="w-5 h-5" />
+                </div>
+                Certificate
               </div>
             </div>
           </motion.div>
