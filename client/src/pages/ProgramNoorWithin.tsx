@@ -46,13 +46,13 @@ export default function ProgramNoorWithin() {
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 mb-20">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 mb-20 items-start">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
+            initial={{ opacity: 0, x: -20 }}
+            animate={{ opacity: 1, x: 0 }}
           >
             <span className="text-accent font-bold tracking-wider uppercase text-sm">Featured Workshop</span>
-            <h1 className="text-3xl md:text-5xl font-serif font-bold text-primary mt-2 mb-6">
+            <h1 className="text-3xl md:text-5xl font-serif font-bold text-primary mt-2 mb-6 leading-tight">
               Noor Within - Finding Your Feelings
             </h1>
             <p className="text-xl text-muted-foreground leading-relaxed mb-8">
@@ -86,13 +86,63 @@ export default function ProgramNoorWithin() {
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ delay: 0.2 }}
-            className="relative h-full min-h-[400px]"
+            className="relative lg:max-h-[300px]"
           >
              <img 
               src="https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?q=80&w=1200&auto=format&fit=crop" 
               alt="Calm abstract nature texture" 
-              className="w-full h-full object-cover rounded-[2rem] shadow-2xl"
+              className="w-full h-[300px] object-cover rounded-[2rem] shadow-xl"
             />
+          </motion.div>
+        </div>
+
+        {/* Detailed Description */}
+        <div className="max-w-4xl mx-auto mb-24">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="prose prose-lg max-w-none text-muted-foreground"
+          >
+            <h2 className="text-3xl font-serif font-bold text-primary mb-6">About the Program</h2>
+            <p className="mb-6 leading-relaxed">
+              The "Noor Within" workshop is more than just an educational program; it is a journey of self-discovery and emotional literacy. In a world that often feels overwhelming, we provide young girls with a safe, faith-centered space to explore their inner landscape.
+            </p>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mt-12">
+              <div className="bg-secondary/30 p-8 rounded-2xl border border-secondary/50">
+                <h3 className="text-xl font-bold text-primary mb-4">Why Emotional Literacy?</h3>
+                <p className="text-base leading-relaxed">
+                  Understanding emotions is the first step toward resilience. By naming their feelings and understanding their purpose, girls learn that every emotion is a gift from Allah, designed to help them navigate life.
+                </p>
+              </div>
+              <div className="bg-secondary/30 p-8 rounded-2xl border border-secondary/50">
+                <h3 className="text-xl font-bold text-primary mb-4">Faith-Centered Approach</h3>
+                <p className="text-base leading-relaxed">
+                  We integrate Islamic concepts like Sabr (patience), Shukr (gratitude), and Dua (supplication) into modern psychological frameworks, creating a holistic toolkit for mental and spiritual well-being.
+                </p>
+              </div>
+            </div>
+            <div className="mt-12 space-y-4">
+              <h3 className="text-2xl font-serif font-bold text-primary">Key Benefits</h3>
+              <ul className="grid grid-cols-1 md:grid-cols-2 gap-4 list-none p-0">
+                <li className="flex items-start gap-3 bg-white p-4 rounded-xl shadow-sm border border-border">
+                  <Check className="w-5 h-5 text-accent mt-1 shrink-0" />
+                  <span>Develop a healthy vocabulary for complex emotions</span>
+                </li>
+                <li className="flex items-start gap-3 bg-white p-4 rounded-xl shadow-sm border border-border">
+                  <Check className="w-5 h-5 text-accent mt-1 shrink-0" />
+                  <span>Learn practical calming techniques rooted in Sunnah</span>
+                </li>
+                <li className="flex items-start gap-3 bg-white p-4 rounded-xl shadow-sm border border-border">
+                  <Check className="w-5 h-5 text-accent mt-1 shrink-0" />
+                  <span>Build confidence and positive self-identity</span>
+                </li>
+                <li className="flex items-start gap-3 bg-white p-4 rounded-xl shadow-sm border border-border">
+                  <Check className="w-5 h-5 text-accent mt-1 shrink-0" />
+                  <span>Connect with a supportive community of peers</span>
+                </li>
+              </ul>
+            </div>
           </motion.div>
         </div>
 
