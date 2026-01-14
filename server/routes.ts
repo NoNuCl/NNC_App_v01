@@ -3,14 +3,49 @@ import type { Server } from "http";
 import { storage } from "./storage";
 import { api } from "@shared/routes";
 import { z } from "zod";
+import { COHORTS } from "@shared/schema";
 
 export async function registerRoutes(
   httpServer: Server,
   app: Express
 ): Promise<Server> {
+  app.get("/api/cohorts/status", async (_req, res) => {
+    try {
+      const status = await Promise.all(
+        COHORTS.map(async (cohort) => {
+          const currentCount = await storage.getCohortCount(cohort.id);
+          return {
+            id: cohort.id,
+            name: cohort.name,
+            price: cohort.price,
+            capacity: cohort.capacity,
+            currentCount,
+            isFull: currentCount >= cohort.capacity,
+          };
+        })
+      );
+      res.json(status);
+    } catch (err) {
+      res.status(500).json({ message: "Failed to fetch cohort status" });
+    }
+  });
+
   app.post(api.leads.create.path, async (req, res) => {
     try {
       const input = api.leads.create.input.parse(req.body);
+      
+      if (input.cohortId) {
+        const cohort = COHORTS.find(c => c.id === input.cohortId);
+        if (!cohort) {
+          return res.status(400).json({ message: "Invalid cohort selection" });
+        }
+        
+        const currentCount = await storage.getCohortCount(input.cohortId);
+        if (currentCount >= cohort.capacity) {
+          return res.status(400).json({ message: "This cohort is already full" });
+        }
+      }
+
       const lead = await storage.createLead(input);
       res.status(201).json(lead);
     } catch (err) {

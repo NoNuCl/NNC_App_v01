@@ -1,13 +1,35 @@
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { insertLeadSchema, type InsertLead } from "@shared/schema";
-import { useCreateLead } from "@/hooks/use-leads";
+import { insertLeadSchema, type InsertLead, COHORTS } from "@shared/schema";
+import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { Button } from "@/components/ui/button";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { useToast } from "@/hooks/use-toast";
+import { useMutation, useQuery } from "@tanstack/react-query";
+import { apiRequest, queryClient } from "@/lib/queryClient";
 import { Loader2 } from "lucide-react";
-import { motion } from "framer-motion";
 
-export function WaitlistForm({ programInterest = "general" }: { programInterest?: string }) {
-  const { mutate, isPending } = useCreateLead();
+interface WaitlistFormProps {
+  programInterest?: string;
+  showCohortSelection?: boolean;
+}
+
+interface CohortStatus {
+  id: string;
+  name: string;
+  isFull: boolean;
+}
+
+export function WaitlistForm({ programInterest = "general", showCohortSelection = false }: WaitlistFormProps) {
+  const { toast } = useToast();
   
+  const { data: cohorts } = useQuery<CohortStatus[]>({
+    queryKey: ["/api/cohorts/status"],
+    enabled: showCohortSelection,
+  });
+
   const form = useForm<InsertLead>({
     resolver: zodResolver(insertLeadSchema),
     defaultValues: {
@@ -17,108 +39,170 @@ export function WaitlistForm({ programInterest = "general" }: { programInterest?
       phone: "",
       message: "",
       programInterest,
+      cohortId: undefined,
     },
   });
 
-  const onSubmit = (data: InsertLead) => {
-    mutate(data, {
-      onSuccess: () => {
-        form.reset();
-      },
-    });
-  };
+  const mutation = useMutation({
+    mutationFn: async (data: InsertLead) => {
+      await apiRequest("POST", "/api/leads", data);
+    },
+    onSuccess: () => {
+      toast({
+        title: "Success!",
+        description: "You've been added to our list. We'll be in touch soon.",
+      });
+      form.reset();
+      queryClient.invalidateQueries({ queryKey: ["/api/cohorts/status"] });
+    },
+    onError: (error: Error) => {
+      toast({
+        variant: "destructive",
+        title: "Error",
+        description: error.message,
+      });
+    },
+  });
 
   return (
-    <motion.div 
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      className="bg-white rounded-2xl shadow-xl shadow-primary/5 border border-primary/10 p-8 md:p-10"
-    >
+    <div className="bg-white rounded-2xl shadow-xl shadow-primary/5 border border-primary/10 p-8 md:p-10">
       <div className="mb-8">
-        <h3 className="text-2xl font-serif font-bold text-primary mb-2">Start Your Journey</h3>
+        <h3 className="text-2xl font-serif font-bold text-primary mb-2">Secure Your Spot</h3>
         <p className="text-muted-foreground">
-          Join our waiting list or inquire about upcoming cohorts. We'd love to hear from you.
+          Select your preferred cohort and fill in your details to join the next session.
         </p>
       </div>
 
-      <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
-        <div className="space-y-2">
-          <label className="text-sm font-medium text-foreground">Parent's Name</label>
-          <input
-            {...form.register("parentName")}
-            className="w-full px-4 py-3 rounded-xl border border-input bg-background focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all"
-            placeholder="e.g. Sarah Khan"
-          />
-          {form.formState.errors.parentName && (
-            <p className="text-sm text-destructive">{form.formState.errors.parentName.message}</p>
-          )}
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="space-y-2">
-            <label className="text-sm font-medium text-foreground">Email Address</label>
-            <input
-              type="email"
-              {...form.register("email")}
-              className="w-full px-4 py-3 rounded-xl border border-input bg-background focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all"
-              placeholder="sarah@example.com"
+      <Form {...form}>
+        <form onSubmit={form.handleSubmit((data) => mutation.mutate(data))} className="space-y-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <FormField
+              control={form.control}
+              name="parentName"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Parent's Name</FormLabel>
+                  <FormControl>
+                    <Input placeholder="e.g. Sarah Khan" {...field} />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
             />
-            {form.formState.errors.email && (
-              <p className="text-sm text-destructive">{form.formState.errors.email.message}</p>
+            <FormField
+              control={form.control}
+              name="email"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Email Address</FormLabel>
+                  <FormControl>
+                    <Input type="email" placeholder="sarah@example.com" {...field} />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <FormField
+              control={form.control}
+              name="phone"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>WhatsApp Number</FormLabel>
+                  <FormControl>
+                    <Input placeholder="+92 300 1234567" {...field} />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+            <FormField
+              control={form.control}
+              name="childAge"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Child's Age</FormLabel>
+                  <FormControl>
+                    <Input 
+                      type="number" 
+                      placeholder="e.g. 10" 
+                      {...field} 
+                      onChange={(e) => field.onChange(parseInt(e.target.value))}
+                    />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+          </div>
+
+          {showCohortSelection && (
+            <FormField
+              control={form.control}
+              name="cohortId"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Select Cohort Size</FormLabel>
+                  <Select onValueChange={field.onChange} value={field.value}>
+                    <FormControl>
+                      <SelectTrigger className="py-6 rounded-xl">
+                        <SelectValue placeholder="Select a cohort" />
+                      </SelectTrigger>
+                    </FormControl>
+                    <SelectContent>
+                      {cohorts?.map((cohort) => (
+                        <SelectItem 
+                          key={cohort.id} 
+                          value={cohort.id}
+                          disabled={cohort.isFull}
+                        >
+                          {cohort.name} {cohort.isFull ? "(Full)" : ""}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+          )}
+
+          <FormField
+            control={form.control}
+            name="message"
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel>Message (Optional)</FormLabel>
+                <FormControl>
+                  <Textarea 
+                    placeholder="Anything else you'd like to share?" 
+                    className="resize-none rounded-xl"
+                    {...field} 
+                  />
+                </FormControl>
+                <FormMessage />
+              </FormItem>
             )}
-          </div>
-          
-          <div className="space-y-2">
-            <label className="text-sm font-medium text-foreground">Phone Number</label>
-            <input
-              {...form.register("phone")}
-              className="w-full px-4 py-3 rounded-xl border border-input bg-background focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all"
-              placeholder="+92 300 1234567"
-            />
-          </div>
-        </div>
-
-        <div className="space-y-2">
-          <label className="text-sm font-medium text-foreground">Child's Age</label>
-          <input
-            type="number"
-            {...form.register("childAge", { valueAsNumber: true })}
-            className="w-full px-4 py-3 rounded-xl border border-input bg-background focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all"
-            placeholder="e.g. 12"
           />
-          {form.formState.errors.childAge && (
-            <p className="text-sm text-destructive">{form.formState.errors.childAge.message}</p>
-          )}
-        </div>
 
-        <div className="space-y-2">
-          <label className="text-sm font-medium text-foreground">Message (Optional)</label>
-          <textarea
-            {...form.register("message")}
-            rows={3}
-            className="w-full px-4 py-3 rounded-xl border border-input bg-background focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all resize-none"
-            placeholder="Any specific questions or concerns?"
-          />
-        </div>
-
-        <input type="hidden" {...form.register("programInterest")} />
-
-        <button
-          type="submit"
-          disabled={isPending}
-          className="w-full py-4 rounded-xl font-bold text-lg bg-primary text-primary-foreground shadow-lg shadow-primary/20 hover:shadow-xl hover:bg-primary/90 hover:-translate-y-0.5 active:translate-y-0 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-200 flex items-center justify-center gap-2"
-        >
-          {isPending ? (
-            <>
-              <Loader2 className="w-5 h-5 animate-spin" />
-              Sending...
-            </>
-          ) : (
-            "Submit Inquiry"
-          )}
-        </button>
-      </form>
-    </motion.div>
+          <Button 
+            type="submit" 
+            className="w-full bg-primary text-primary-foreground hover:bg-accent transition-all py-6 rounded-xl text-lg font-bold"
+            disabled={mutation.isPending}
+          >
+            {mutation.isPending ? (
+              <>
+                <Loader2 className="w-5 h-5 animate-spin mr-2" />
+                Joining...
+              </>
+            ) : (
+              "Join the Next Cohort"
+            )}
+          </Button>
+        </form>
+      </Form>
+    </div>
   );
 }

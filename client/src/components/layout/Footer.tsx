@@ -7,14 +7,15 @@ export function Footer() {
       <div className="container mx-auto px-6">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
           <div className="col-span-1 md:col-span-2 space-y-6">
-            <Link href="/" className="flex items-center gap-2 group">
-              <div className="w-12 h-12 bg-primary/10 rounded-full group-hover:bg-primary/20 transition-colors flex items-center justify-center overflow-hidden">
-                <img 
-                  src="/RoundLogoOutline.png" 
-                  alt="Noor Nurturing Club Logo" 
-                  className="w-full h-full object-contain scale-[3.75]"
-                />
-              </div>
+              <Link href="/" className="flex items-center gap-2 group">
+                <div className="w-12 h-12 bg-primary/10 rounded-full group-hover:bg-primary/20 transition-colors flex items-center justify-center overflow-hidden">
+                  <img 
+                    src="/RoundLogoOutline.png" 
+                    alt="Noor Nurturing Club Logo" 
+                    className="w-full h-full object-contain scale-[3.5] ml-0.5"
+                  />
+                </div>
+              
               <span className="font-serif text-2xl font-bold text-primary">
                 Noor Nurturing Club
               </span>
@@ -40,11 +41,11 @@ export function Footer() {
             <ul className="space-y-3">
               <li className="flex items-center gap-3 text-muted-foreground">
                 <Mail className="w-4 h-4" />
-                <span>hello@noornurturing.com</span>
+                <span>noor.nurturing@gmail.com</span>
               </li>
               <li className="flex items-center gap-3 text-muted-foreground">
                 <Instagram className="w-4 h-4" />
-                <span>@noornurturing</span>
+                <span>@noor.nurturing.club</span>
               </li>
               <li>
                 <Link href="/contact" className="text-accent font-medium hover:underline">

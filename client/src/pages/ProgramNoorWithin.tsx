@@ -1,9 +1,23 @@
-import { Link } from "wouter";
+import { Link, useLocation } from "wouter";
 import { motion } from "framer-motion";
 import { Check, Calendar, Clock, Users, ArrowLeft } from "lucide-react";
 import { WaitlistForm } from "@/components/WaitlistForm";
+import { useQuery } from "@tanstack/react-query";
+
+interface CohortStatus {
+  id: string;
+  name: string;
+  price: string;
+  capacity: number;
+  currentCount: number;
+  isFull: boolean;
+}
 
 export default function ProgramNoorWithin() {
+  const { data: cohorts } = useQuery<CohortStatus[]>({
+    queryKey: ["/api/cohorts/status"],
+  });
+
   const curriculum = [
     {
       title: "Week 1: The Inner Self",
@@ -23,12 +37,6 @@ export default function ProgramNoorWithin() {
     }
   ];
 
-  const pricing = [
-    { size: "Large", price: "6,000 PKR", desc: "Group of 15-20 students" },
-    { size: "Medium", price: "12,000 PKR", desc: "Group of 8-12 students" },
-    { size: "Small", price: "17,500 PKR", desc: "Intimate group of 4-6", recommended: true },
-  ];
-
   return (
     <div className="min-h-screen pt-24 pb-20">
       <div className="container mx-auto px-6">
@@ -44,11 +52,11 @@ export default function ProgramNoorWithin() {
             animate={{ opacity: 1, y: 0 }}
           >
             <span className="text-accent font-bold tracking-wider uppercase text-sm">Featured Workshop</span>
-            <h1 className="text-4xl md:text-6xl font-serif font-bold text-primary mt-2 mb-6">
-              Noor Within
+            <h1 className="text-3xl md:text-5xl font-serif font-bold text-primary mt-2 mb-6">
+              Noor Within - Finding Your Feelings
             </h1>
             <p className="text-xl text-muted-foreground leading-relaxed mb-8">
-              A 4-week interactive online workshop designed to help young girls (ages 10-16) 
+              A 4-week interactive online workshop designed to help young girls (ages 8-13) 
               connect with their emotions through the lens of faith.
             </p>
 
@@ -72,13 +80,6 @@ export default function ProgramNoorWithin() {
                 Online (Zoom)
               </div>
             </div>
-            
-            <div className="bg-primary/5 p-6 rounded-2xl border border-primary/10">
-              <h3 className="font-serif text-xl font-bold text-primary mb-4">Sibling Discount</h3>
-              <p className="text-muted-foreground">
-                Register two or more siblings and receive a <span className="font-bold text-accent">25% discount</span> on the second registration.
-              </p>
-            </div>
           </motion.div>
 
           <motion.div
@@ -87,9 +88,8 @@ export default function ProgramNoorWithin() {
             transition={{ delay: 0.2 }}
             className="relative h-full min-h-[400px]"
           >
-             {/* abstract art calming blue green */}
              <img 
-              src="https://pixabay.com/get/g292eeca4a529a499978f111207a2a8b37b670042ab370b0dbf38e984b0f5b1ca1fda50c012dc5c202921993533763e5b5faaa0f7ea1d00b026ed40f23595928c_1280.jpg" 
+              src="https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?q=80&w=1200&auto=format&fit=crop" 
               alt="Calm abstract nature texture" 
               className="w-full h-full object-cover rounded-[2rem] shadow-2xl"
             />
@@ -117,23 +117,29 @@ export default function ProgramNoorWithin() {
           </div>
         </div>
 
-        {/* Pricing */}
+        {/* Pricing & Cohort Size */}
         <div className="mb-24">
           <h2 className="text-3xl font-serif font-bold text-primary text-center mb-12">Choose Your Cohort Size</h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {pricing.map((plan, idx) => (
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+            {cohorts?.map((cohort, idx) => (
               <div 
-                key={idx} 
-                className={`relative bg-white rounded-2xl p-8 border ${plan.recommended ? 'border-accent shadow-xl scale-105 z-10' : 'border-border shadow-sm'}`}
+                key={cohort.id} 
+                className={`relative bg-white rounded-2xl p-8 border ${cohort.id === 'small' ? 'border-accent shadow-xl scale-105 z-10' : 'border-border shadow-sm'} ${cohort.isFull ? 'opacity-60' : ''}`}
               >
-                {plan.recommended && (
+                {cohort.id === 'small' && (
                   <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-accent text-white px-4 py-1 rounded-full text-sm font-bold">
                     Most Popular
                   </div>
                 )}
-                <h3 className="text-xl font-bold text-primary mb-2">{plan.size} Group</h3>
-                <div className="text-3xl font-serif font-bold text-foreground mb-4">{plan.price}</div>
-                <p className="text-muted-foreground mb-8 pb-8 border-b">{plan.desc}</p>
+                <h3 className="text-xl font-bold text-primary mb-2">{cohort.name}</h3>
+                <div className="text-3xl font-serif font-bold text-foreground mb-4">{cohort.price} PKR</div>
+                <p className="text-muted-foreground mb-8 pb-8 border-b">
+                  {cohort.isFull ? (
+                    <span className="text-destructive font-semibold text-sm">This cohort is currently full</span>
+                  ) : (
+                    <span>Limited spots available ({cohort.capacity - cohort.currentCount} remaining)</span>
+                  )}
+                </p>
                 <ul className="space-y-3 mb-8">
                   <li className="flex items-center gap-2 text-sm text-foreground">
                     <Check className="w-4 h-4 text-secondary-foreground" /> 4 Live Sessions
@@ -148,12 +154,19 @@ export default function ProgramNoorWithin() {
               </div>
             ))}
           </div>
+
+          <div className="bg-primary/5 p-8 rounded-2xl border border-primary/10 max-w-4xl mx-auto">
+            <h3 className="font-serif text-2xl font-bold text-primary mb-4">Sibling Discount</h3>
+            <p className="text-muted-foreground text-lg leading-relaxed">
+              Register two or more siblings and receive a <span className="font-bold text-accent">25% discount</span> on the second registration.
+            </p>
+          </div>
         </div>
 
         {/* Registration */}
         <div className="max-w-2xl mx-auto" id="register">
           <h2 className="text-3xl font-serif font-bold text-primary text-center mb-8">Secure Your Spot</h2>
-          <WaitlistForm programInterest="Noor Within" />
+          <WaitlistForm programInterest="Noor Within" showCohortSelection />
         </div>
       </div>
     </div>
