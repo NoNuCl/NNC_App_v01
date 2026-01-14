@@ -15,12 +15,20 @@ interface WaitlistFormProps {
   programInterest?: string;
   showCohortSelection?: boolean;
   cohorts?: Array<{ id: string; name: string; status?: string }>;
+  title?: string;
+  description?: string;
+  buttonText?: string;
+  successDescription?: string;
 }
 
 export function WaitlistForm({ 
   programInterest = "general", 
   showCohortSelection = false,
-  cohorts: localCohorts 
+  cohorts: localCohorts,
+  title = "Secure Your Spot",
+  description = "Select your preferred cohort and fill in your details to join the next session.",
+  buttonText = "Join the Next Cohort",
+  successDescription = "You've been added to our list. We'll be in touch soon."
 }: WaitlistFormProps) {
   const { toast } = useToast();
   
@@ -49,7 +57,7 @@ export function WaitlistForm({
     onSuccess: () => {
       toast({
         title: "Success!",
-        description: "You've been added to our list. We'll be in touch soon.",
+        description: successDescription,
       });
       form.reset();
       queryClient.invalidateQueries({ queryKey: ["/api/cohorts/status"] });
@@ -66,9 +74,9 @@ export function WaitlistForm({
   return (
     <div className="bg-white rounded-2xl shadow-xl shadow-primary/5 border border-primary/10 p-8 md:p-10">
       <div className="mb-8">
-        <h3 className="text-2xl font-serif font-bold text-primary mb-2">Secure Your Spot</h3>
+        <h3 className="text-2xl font-serif font-bold text-primary mb-2">{title}</h3>
         <p className="text-muted-foreground">
-          Select your preferred cohort and fill in your details to join the next session.
+          {description}
         </p>
       </div>
 
@@ -80,7 +88,7 @@ export function WaitlistForm({
               name="parentName"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Parent's Name</FormLabel>
+                  <FormLabel>Full Name</FormLabel>
                   <FormControl>
                     <Input placeholder="e.g. Sarah Khan" {...field} value={field.value || ""} />
                   </FormControl>
@@ -122,7 +130,7 @@ export function WaitlistForm({
               name="childAge"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Child's Age</FormLabel>
+                  <FormLabel>Child's Age (if applicable)</FormLabel>
                   <FormControl>
                     <Input 
                       type="number" 
@@ -187,10 +195,10 @@ export function WaitlistForm({
             name="message"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Message (Optional)</FormLabel>
+                <FormLabel>Your Message</FormLabel>
                 <FormControl>
                   <Textarea 
-                    placeholder="Anything else you'd like to share?" 
+                    placeholder="Tell us how we can help you." 
                     className="resize-none rounded-xl"
                     {...field} 
                     value={field.value || ""}
@@ -209,10 +217,10 @@ export function WaitlistForm({
             {mutation.isPending ? (
               <>
                 <Loader2 className="w-5 h-5 animate-spin mr-2" />
-                Joining...
+                Sending...
               </>
             ) : (
-              "Join the Next Cohort"
+              buttonText
             )}
           </Button>
         </form>

@@ -59,7 +59,12 @@ export default function Contact() {
           </div>
 
           <div>
-            <WaitlistForm />
+            <WaitlistForm 
+              title="Send us a Message"
+              description="Fill in the form below and we'll get back to you as soon as possible."
+              buttonText="Send Message"
+              successDescription="Your message has been sent. We'll be in touch soon."
+            />
           </div>
         </div>
       </div>
