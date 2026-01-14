@@ -1,5 +1,5 @@
 import { WaitlistForm } from "@/components/WaitlistForm";
-import { Mail, Instagram, Phone } from "lucide-react";
+import { Mail, Instagram, Phone, MessageSquareText } from "lucide-react";
 
 export default function Contact() {
   return (
@@ -22,17 +22,17 @@ export default function Contact() {
                 </div>
                 <div>
                   <h3 className="font-bold text-foreground">Email Us</h3>
-                  <p className="text-muted-foreground">hello@noornurturing.com</p>
+                  <p className="text-muted-foreground">noor.nurturing@gmail.com</p>
                 </div>
               </div>
 
               <div className="flex items-start gap-4">
                 <div className="p-3 bg-primary/10 rounded-full text-primary">
-                  <Phone className="w-6 h-6" />
+                  <MessageSquareText className="w-6 h-6" />
                 </div>
                 <div>
-                  <h3 className="font-bold text-foreground">Call/WhatsApp</h3>
-                  <p className="text-muted-foreground">+92 300 1234567</p>
+                  <h3 className="font-bold text-foreground">WhatsApp</h3>
+                  <p className="text-muted-foreground">+1 304-917-2841</p>
                   <p className="text-sm text-muted-foreground mt-1">Mon-Fri, 9am - 5pm PKT</p>
                 </div>
               </div>
@@ -43,7 +43,7 @@ export default function Contact() {
                 </div>
                 <div>
                   <h3 className="font-bold text-foreground">Follow Us</h3>
-                  <p className="text-muted-foreground">@noornurturing</p>
+                  <p className="text-muted-foreground">@noor.nurturing.club</p>
                 </div>
               </div>
             </div>

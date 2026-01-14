@@ -13,7 +13,7 @@ export default function About() {
             Our Story & Vision
           </h1>
           <p className="text-xl text-muted-foreground leading-relaxed">
-            We are educators, psychologists, and parents who realized something was missing.
+            We are educators and parents who realized something was missing.
           </p>
         </motion.div>
 
@@ -28,7 +28,7 @@ export default function About() {
             </p>
             <h3>Our Methodology</h3>
             <p>
-              Our programs are built on the intersection of modern psychology and Islamic spirituality (Tazkiyah). We use storytelling, interactive reflection, and practical tools to make deep concepts accessible to young minds.
+              Our programs are built on the intersection of modern psychology and Islamic spirituality. We use storytelling, interactive reflection, and practical tools to make deep concepts accessible to young minds.
             </p>
           </div>
           <div className="order-1 md:order-2">
@@ -36,7 +36,7 @@ export default function About() {
             <img 
               src="https://pixabay.com/get/g286decb07bb9c630d2180d9d120cc12c53b39ca8e4b30164431982f0ad4884b196cb200d2540eda74b07e867489d647e6cbd5a6666e6cba2c5e3dc42829a12a3_1280.jpg" 
               alt="Calm water reflecting nature" 
-              className="rounded-[2rem] shadow-2xl rotate-2"
+              className="rounded-[2rem] shadow-2xl rotate-0"
             />
           </div>
         </div>
