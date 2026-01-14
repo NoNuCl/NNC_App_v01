@@ -173,7 +173,7 @@ export default function ProgramNoorWithin() {
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ delay: 0.2 }}
-            className="relative lg:h-full lg:min-h-[400px]"
+            className="relative lg:h-[320px]"
           >
              <img 
               src="https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?q=80&w=1200&auto=format&fit=crop" 
