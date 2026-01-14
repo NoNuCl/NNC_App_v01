@@ -266,14 +266,14 @@ export default function ProgramNoorWithin() {
           <div className="bg-primary/5 p-8 rounded-2xl border border-primary/10 max-w-4xl mx-auto mt-20">
             <h3 className="font-serif text-2xl font-bold text-primary mb-4">Registration Process</h3>
             <p className="text-muted-foreground text-lg leading-relaxed mb-6">
-              1. Fill the registration form below.<br/>
-              2. Receive payment details via email.<br/>
-              3. Share payment proof to confirm your spot.
+              1. Fill the application form below.<br/>
+              2. Receive registration/payment details via email.<br/>
+              3. Successful registration will receive workshop materials.
             </p>
             <div className="pt-6 border-t border-primary/10">
               <h4 className="font-bold text-primary mb-2">Sibling Discount</h4>
               <p className="text-muted-foreground">
-                Register two or more siblings and receive a <span className="font-bold text-accent">25% discount</span> on the second registration.
+                Register two or more siblings and receive a <span className="font-bold text-accent">25% discount</span> on additional registrations.
               </p>
             </div>
           </div>
