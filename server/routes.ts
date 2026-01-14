@@ -9,6 +9,8 @@ const COHORTS_CONFIG = [
   { id: 'small', capacity: 6 },
   { id: 'medium', capacity: 12 },
   { id: 'large', capacity: 20 },
+  { id: 'ramadan-small', capacity: 6 },
+  { id: 'ramadan-medium', capacity: 12 },
 ];
 
 export async function registerRoutes(
