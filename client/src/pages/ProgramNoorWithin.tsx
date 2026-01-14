@@ -3,7 +3,31 @@ import { motion } from "framer-motion";
 import { Check, Calendar, Clock, Users, ArrowLeft } from "lucide-react";
 import { WaitlistForm } from "@/components/WaitlistForm";
 import { useQuery } from "@tanstack/react-query";
-import { COHORTS } from "@shared/schema";
+
+// Cohort definitions managed locally on the page
+const COHORTS = [
+  { 
+    id: 'small', 
+    name: 'Small Cohort (6)', 
+    price: '17,500', 
+    capacity: 6,
+    offerings: ["4 Live Sessions (90 mins each)", "Printed Workbook Delivered", "Physical Resource Kit", "Weekly Parent Summary"]
+  },
+  { 
+    id: 'medium', 
+    name: 'Medium Cohort (12)', 
+    price: '12,000', 
+    capacity: 12,
+    offerings: ["4 Live Sessions (90 mins each)", "Digital Workbook", "Resource Checklist", "Weekly Parent Summary"]
+  },
+  { 
+    id: 'large', 
+    name: 'Large Cohort (20+)', 
+    price: '6,000', 
+    capacity: 20,
+    offerings: ["4 Live Sessions (90 mins each)", "Digital Workbook", "Weekly Parent Summary"]
+  },
+];
 
 interface CohortStatus {
   id: string;
@@ -18,13 +42,10 @@ const getGridClass = (count: number) => {
   if (count === 1) return "grid-cols-1 max-w-2xl mx-auto";
   if (count === 2) return "grid-cols-1 md:grid-cols-2 max-w-4xl mx-auto";
   if (count === 3) return "grid-cols-1 md:grid-cols-3";
-  // 4 items: 2 side by side, 2 below
   if (count === 4) return "grid-cols-1 md:grid-cols-2 max-w-4xl mx-auto";
-  // 5 items: 2 side by side, 3 below (handled by flex-wrap or custom grid)
   return "grid-cols-1 md:grid-cols-2 lg:grid-cols-3";
 };
 
-// For the specific 5-item logic: 2 top, 3 bottom
 const FlexibleGrid = ({ children, count }: { children: React.ReactNode[], count: number }) => {
   if (count === 5) {
     return (
@@ -261,7 +282,11 @@ export default function ProgramNoorWithin() {
         {/* Registration */}
         <div className="max-w-2xl mx-auto" id="register">
           <h2 className="text-3xl font-serif font-bold text-primary text-center mb-8">Secure Your Spot</h2>
-          <WaitlistForm programInterest="Noor Within" showCohortSelection />
+          <WaitlistForm 
+            programInterest="Noor Within" 
+            showCohortSelection 
+            cohorts={COHORTS}
+          />
         </div>
       </div>
     </div>

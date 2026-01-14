@@ -25,35 +25,3 @@ export const insertLeadSchema = createInsertSchema(leads, {
 
 export type Lead = typeof leads.$inferSelect;
 export type InsertLead = z.infer<typeof insertLeadSchema>;
-
-export interface CohortDefinition {
-  id: string;
-  name: string;
-  price: string;
-  capacity: number;
-  offerings: string[];
-}
-
-export const COHORTS: CohortDefinition[] = [
-  { 
-    id: 'small', 
-    name: 'Small Cohort (6)', 
-    price: '17,500', 
-    capacity: 6,
-    offerings: ["4 Live Sessions (90 mins each)", "Printed Workbook Delivered", "Physical Resource Kit", "Weekly Parent Summary"]
-  },
-  { 
-    id: 'medium', 
-    name: 'Medium Cohort (12)', 
-    price: '12,000', 
-    capacity: 12,
-    offerings: ["4 Live Sessions (90 mins each)", "Digital Workbook", "Resource Checklist", "Weekly Parent Summary"]
-  },
-  { 
-    id: 'large', 
-    name: 'Large Cohort (20+)', 
-    price: '6,000', 
-    capacity: 20,
-    offerings: ["4 Live Sessions (90 mins each)", "Digital Workbook", "Weekly Parent Summary"]
-  },
-];

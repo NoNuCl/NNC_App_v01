@@ -5,6 +5,13 @@ import { api } from "@shared/routes";
 import { z } from "zod";
 import { COHORTS } from "@shared/schema";
 
+// Hardcoded cohorts for capacity tracking
+const COHORTS = [
+  { id: 'small', capacity: 6 },
+  { id: 'medium', capacity: 12 },
+  { id: 'large', capacity: 20 },
+];
+
 export async function registerRoutes(
   httpServer: Server,
   app: Express
@@ -16,8 +23,6 @@ export async function registerRoutes(
           const currentCount = await storage.getCohortCount(cohort.id);
           return {
             id: cohort.id,
-            name: cohort.name,
-            price: cohort.price,
             capacity: cohort.capacity,
             currentCount,
             isFull: currentCount >= cohort.capacity,
@@ -36,13 +41,11 @@ export async function registerRoutes(
       
       if (input.cohortId) {
         const cohort = COHORTS.find(c => c.id === input.cohortId);
-        if (!cohort) {
-          return res.status(400).json({ message: "Invalid cohort selection" });
-        }
-        
-        const currentCount = await storage.getCohortCount(input.cohortId);
-        if (currentCount >= cohort.capacity) {
-          return res.status(400).json({ message: "This cohort is already full" });
+        if (cohort) {
+          const currentCount = await storage.getCohortCount(input.cohortId);
+          if (currentCount >= cohort.capacity) {
+            return res.status(400).json({ message: "This cohort is already full" });
+          }
         }
       }
 

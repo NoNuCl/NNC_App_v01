@@ -1,6 +1,6 @@
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { insertLeadSchema, type InsertLead, COHORTS } from "@shared/schema";
+import { insertLeadSchema, type InsertLead } from "@shared/schema";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -14,18 +14,17 @@ import { Loader2 } from "lucide-react";
 interface WaitlistFormProps {
   programInterest?: string;
   showCohortSelection?: boolean;
+  cohorts?: Array<{ id: string; name: string }>;
 }
 
-interface CohortStatus {
-  id: string;
-  name: string;
-  isFull: boolean;
-}
-
-export function WaitlistForm({ programInterest = "general", showCohortSelection = false }: WaitlistFormProps) {
+export function WaitlistForm({ 
+  programInterest = "general", 
+  showCohortSelection = false,
+  cohorts: localCohorts 
+}: WaitlistFormProps) {
   const { toast } = useToast();
   
-  const { data: cohorts } = useQuery<CohortStatus[]>({
+  const { data: cohortsStatus } = useQuery<any[]>({
     queryKey: ["/api/cohorts/status"],
     enabled: showCohortSelection,
   });
@@ -153,15 +152,18 @@ export function WaitlistForm({ programInterest = "general", showCohortSelection 
                       </SelectTrigger>
                     </FormControl>
                     <SelectContent>
-                      {cohorts?.map((cohort) => (
-                        <SelectItem 
-                          key={cohort.id} 
-                          value={cohort.id}
-                          disabled={cohort.isFull}
-                        >
-                          {cohort.name} {cohort.isFull ? "(Full)" : ""}
-                        </SelectItem>
-                      ))}
+                      {(localCohorts || []).map((cohort) => {
+                        const status = cohortsStatus?.find(s => s.id === cohort.id);
+                        return (
+                          <SelectItem 
+                            key={cohort.id} 
+                            value={cohort.id}
+                            disabled={status?.isFull}
+                          >
+                            {cohort.name} {status?.isFull ? "(Full)" : ""}
+                          </SelectItem>
+                        );
+                      })}
                     </SelectContent>
                   </Select>
                   <FormMessage />
