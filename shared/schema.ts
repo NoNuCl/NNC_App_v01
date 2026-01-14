@@ -1,4 +1,4 @@
-import { pgTable, text, serial, integer, timestamp, boolean } from "drizzle-orm/pg-core";
+import { pgTable, text, serial, integer, timestamp } from "drizzle-orm/pg-core";
 import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod";
 
@@ -10,16 +10,17 @@ export const leads = pgTable("leads", {
   phone: text("phone").notNull(),
   message: text("message"),
   programInterest: text("program_interest").default("general").notNull(),
-  cohortId: text("cohort_id").notNull(), // 'small', 'medium', 'large'
-  status: text("status").default("pending").notNull(), // 'pending', 'paid', 'confirmed'
+  cohortId: text("cohort_id").notNull(),
+  status: text("status").default("pending").notNull(),
   createdAt: timestamp("created_at").defaultNow().notNull(),
 });
 
+// Create base schema first
 export const insertLeadSchema = createInsertSchema(leads, {
-  email: (s) => s.email.email("Invalid email address"),
-  childAge: (s) => s.childAge.min(1, "Age is required"),
-  parentName: (s) => s.parentName.min(2, "Name is required"),
-  phone: (s) => s.phone.min(5, "Phone number is required"),
+  email: z.string().email("Invalid email address"),
+  childAge: z.number().min(1, "Age is required"),
+  parentName: z.string().min(2, "Name is required"),
+  phone: z.string().min(5, "Phone number is required"),
 }).omit({ id: true, createdAt: true, status: true });
 
 export type Lead = typeof leads.$inferSelect;
