@@ -127,9 +127,17 @@ export default function AdminDashboard() {
                 <TableRow key={lead.id}>
                   <TableCell className="font-medium">{lead.parentName}</TableCell>
                   <TableCell>{lead.email}</TableCell>
-                  <TableCell>{lead.cohortId}</TableCell>
                   <TableCell>
-                    <Badge variant={lead.status === 'confirmed' ? 'default' : 'secondary'}>
+                    {lead.cohortId ? (
+                      <Badge variant="outline" className="bg-primary/5">
+                        {lead.cohortId}
+                      </Badge>
+                    ) : (
+                      <span className="text-muted-foreground italic text-sm">General Inquiry</span>
+                    )}
+                  </TableCell>
+                  <TableCell>
+                    <Badge variant={lead.status === 'confirmed' ? 'default' : lead.status === 'paid' ? 'outline' : 'secondary'}>
                       {lead.status}
                     </Badge>
                   </TableCell>
