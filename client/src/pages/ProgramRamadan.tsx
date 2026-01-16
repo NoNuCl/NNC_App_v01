@@ -1,7 +1,7 @@
 import { Link } from "wouter";
 import { motion } from "framer-motion";
 import { Check, Calendar, Clock, Users, ArrowLeft, Award } from "lucide-react";
-import { WaitlistForm } from "@/components/WaitlistForm";
+import { ProgramRegistrationForm } from "@/components/forms/ProgramRegistrationForm";
 import { useQuery } from "@tanstack/react-query";
 
 // Cohort definitions managed locally on the page
@@ -284,9 +284,8 @@ export default function ProgramRamadan() {
 
         <div className="max-w-2xl mx-auto" id="register">
           <h2 className="text-3xl font-serif font-bold text-primary text-center mb-8">Secure Your Spot</h2>
-          <WaitlistForm 
+          <ProgramRegistrationForm 
             programInterest="Ramadan Program" 
-            showCohortSelection 
             cohorts={COHORTS}
           />
         </div>

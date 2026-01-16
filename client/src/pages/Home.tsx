@@ -1,7 +1,7 @@
 import { Link } from "wouter";
 import { motion } from "framer-motion";
 import { ArrowRight, Star, Heart, Shield, Sparkles } from "lucide-react";
-import { WaitlistForm } from "@/components/WaitlistForm";
+import { GeneralContactForm } from "@/components/forms/GeneralContactForm";
 
 export default function Home() {
   return (
@@ -160,10 +160,7 @@ export default function Home() {
           </div>
           
           <div className="max-w-2xl mx-auto">
-            <WaitlistForm 
-              title="Sign Up"
-              description = ""
-              buttonText = "Sign Up"/>
+            <GeneralContactForm />
           </div>
         </div>
       </section>

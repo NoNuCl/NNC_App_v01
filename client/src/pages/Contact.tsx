@@ -1,4 +1,4 @@
-import { WaitlistForm } from "@/components/WaitlistForm";
+import { GeneralContactForm } from "@/components/forms/GeneralContactForm";
 import { Mail, Instagram, Phone, MessageSquareText } from "lucide-react";
 
 export default function Contact() {
@@ -59,10 +59,7 @@ export default function Contact() {
           </div>
 
           <div>
-            <WaitlistForm 
-              title="Contact Us"
-              description = ""
-              buttonText = "Submit Query"/>
+            <GeneralContactForm />
           </div>
         </div>
       </div>
