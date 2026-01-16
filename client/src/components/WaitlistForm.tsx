@@ -10,6 +10,7 @@ import { useToast } from "@/hooks/use-toast";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { apiRequest, queryClient } from "@/lib/queryClient";
 import { Loader2 } from "lucide-react";
+import { z } from "zod";
 
 interface WaitlistFormProps {
   programInterest?: string;
@@ -37,8 +38,13 @@ export function WaitlistForm({
     enabled: showCohortSelection,
   });
 
+  const customSchema = insertLeadSchema.extend({
+    childAge: showCohortSelection ? z.number().min(1, "Age is required") : z.number().optional().nullable(),
+    cohortId: showCohortSelection ? z.string().min(1, "Please select a cohort size") : z.string().optional().nullable(),
+  });
+
   const form = useForm<InsertLead>({
-    resolver: zodResolver(insertLeadSchema),
+    resolver: zodResolver(customSchema),
     defaultValues: {
       parentName: "",
       email: "",
@@ -61,6 +67,7 @@ export function WaitlistForm({
       });
       form.reset();
       queryClient.invalidateQueries({ queryKey: ["/api/cohorts/status"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/admin/leads"] });
     },
     onError: (error: Error) => {
       toast({
@@ -88,7 +95,7 @@ export function WaitlistForm({
               name="parentName"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Full Name</FormLabel>
+                  <FormLabel>{showCohortSelection ? "Parent's Name" : "Full Name"}</FormLabel>
                   <FormControl>
                     <Input placeholder="e.g. Sarah Khan" {...field} value={field.value || ""} />
                   </FormControl>
@@ -130,7 +137,7 @@ export function WaitlistForm({
               name="childAge"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Child's Age (if applicable)</FormLabel>
+                  <FormLabel>{showCohortSelection ? "Child's Age" : "Child's Age (Optional)"}</FormLabel>
                   <FormControl>
                     <Input 
                       type="number" 
@@ -153,13 +160,10 @@ export function WaitlistForm({
               render={({ field }) => (
                 <FormItem>
                   <FormLabel>Select Cohort Size</FormLabel>
-                   <Select onValueChange={field.onChange}                             value={field.value || undefined}
-                    >
-                  <FormControl>
-                   <SelectTrigger className="py-6 rounded-                                   xl bg-white"
-                     >
-                   <SelectValue placeholder="Select a                                      cohort" 
-                     />
+                  <Select onValueChange={field.onChange} value={field.value || undefined}>
+                    <FormControl>
+                      <SelectTrigger className="py-6 rounded-xl bg-white">
+                        <SelectValue placeholder="Select a cohort" />
                       </SelectTrigger>
                     </FormControl>
                     <SelectContent className="bg-white z-[9999]">
@@ -198,10 +202,10 @@ export function WaitlistForm({
             name="message"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Your Message</FormLabel>
+                <FormLabel>{showCohortSelection ? "Additional Message (Optional)" : "Your Message"}</FormLabel>
                 <FormControl>
                   <Textarea 
-                    placeholder="Tell us how we can help you." 
+                    placeholder={showCohortSelection ? "Anything else you'd like to share?" : "Tell us how we can help you."}
                     className="resize-none rounded-xl"
                     {...field} 
                     value={field.value || ""}
@@ -220,7 +224,7 @@ export function WaitlistForm({
             {mutation.isPending ? (
               <>
                 <Loader2 className="w-5 h-5 animate-spin mr-2" />
-                Sending...
+                Processing...
               </>
             ) : (
               buttonText

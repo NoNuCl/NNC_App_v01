@@ -115,8 +115,9 @@ export default function AdminDashboard() {
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead>Parent Name</TableHead>
+                <TableHead>Name</TableHead>
                 <TableHead>Email</TableHead>
+                <TableHead>Program</TableHead>
                 <TableHead>Cohort</TableHead>
                 <TableHead>Status</TableHead>
                 <TableHead>Actions</TableHead>
@@ -127,6 +128,11 @@ export default function AdminDashboard() {
                 <TableRow key={lead.id}>
                   <TableCell className="font-medium">{lead.parentName}</TableCell>
                   <TableCell>{lead.email}</TableCell>
+                  <TableCell>
+                    <Badge variant="outline" className="bg-secondary/20">
+                      {lead.programInterest}
+                    </Badge>
+                  </TableCell>
                   <TableCell>
                     {lead.cohortId ? (
                       <Badge variant="outline" className="bg-primary/5">
