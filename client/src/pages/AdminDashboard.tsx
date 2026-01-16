@@ -15,6 +15,7 @@ import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useToast } from "@/hooks/use-toast";
 import { Loader2, CheckCircle, Mail, Lock, Trash2, ArrowUpDown, Search } from "lucide-react";
 
@@ -85,14 +86,13 @@ export default function AdminDashboard() {
     setSortConfig({ key, direction });
   };
 
-  const filteredAndSortedLeads = useMemo(() => {
-    if (!leads) return [];
-    
-    let result = leads.filter(lead => 
+  const processLeads = (leadsToProcess: Lead[]) => {
+    let result = leadsToProcess.filter(lead => 
       lead.parentName.toLowerCase().includes(searchTerm.toLowerCase()) ||
       lead.email.toLowerCase().includes(searchTerm.toLowerCase()) ||
       lead.programInterest?.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      lead.cohortId?.toLowerCase().includes(searchTerm.toLowerCase())
+      lead.cohortId?.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      lead.message?.toLowerCase().includes(searchTerm.toLowerCase())
     );
 
     if (sortConfig) {
@@ -110,6 +110,16 @@ export default function AdminDashboard() {
     }
     
     return result;
+  };
+
+  const categorizedLeads = useMemo(() => {
+    if (!leads) return { registrations: [], contactInquiries: [], generalInquiries: [] };
+    
+    return {
+      registrations: processLeads(leads.filter(l => l.cohortId !== null)),
+      contactInquiries: processLeads(leads.filter(l => l.cohortId === null && l.programInterest === 'general')),
+      generalInquiries: processLeads(leads.filter(l => l.cohortId === null && l.programInterest !== 'general')),
+    };
   }, [leads, searchTerm, sortConfig]);
 
   if (!isAuthenticated) {
@@ -145,9 +155,101 @@ export default function AdminDashboard() {
 
   if (isLoading) return <div className="flex justify-center p-20"><Loader2 className="animate-spin" /></div>;
 
+  const LeadTable = ({ data, showCohort = true }: { data: Lead[], showCohort?: boolean }) => (
+    <Table>
+      <TableHeader>
+        <TableRow>
+          <TableHead onClick={() => requestSort('parentName')} className="cursor-pointer hover:text-primary">
+            <div className="flex items-center gap-2">Name <ArrowUpDown className="h-4 w-4" /></div>
+          </TableHead>
+          <TableHead onClick={() => requestSort('email')} className="cursor-pointer hover:text-primary">
+            <div className="flex items-center gap-2">Email <ArrowUpDown className="h-4 w-4" /></div>
+          </TableHead>
+          <TableHead onClick={() => requestSort('programInterest')} className="cursor-pointer hover:text-primary">
+            <div className="flex items-center gap-2">Program <ArrowUpDown className="h-4 w-4" /></div>
+          </TableHead>
+          {showCohort && (
+            <TableHead onClick={() => requestSort('cohortId')} className="cursor-pointer hover:text-primary">
+              <div className="flex items-center gap-2">Cohort <ArrowUpDown className="h-4 w-4" /></div>
+            </TableHead>
+          )}
+          <TableHead onClick={() => requestSort('status')} className="cursor-pointer hover:text-primary">
+            <div className="flex items-center gap-2">Status <ArrowUpDown className="h-4 w-4" /></div>
+          </TableHead>
+          <TableHead className="text-right">Actions</TableHead>
+        </TableRow>
+      </TableHeader>
+      <TableBody>
+        {data.map((lead) => (
+          <TableRow key={lead.id}>
+            <TableCell className="font-medium">{lead.parentName}</TableCell>
+            <TableCell>{lead.email}</TableCell>
+            <TableCell>
+              <Badge variant="outline" className="bg-secondary/20">
+                {lead.programInterest}
+              </Badge>
+            </TableCell>
+            {showCohort && (
+              <TableCell>
+                {lead.cohortId ? (
+                  <Badge variant="outline" className="bg-primary/5">
+                    {lead.cohortId}
+                  </Badge>
+                ) : (
+                  <span className="text-muted-foreground italic text-sm">N/A</span>
+                )}
+              </TableCell>
+            )}
+            <TableCell>
+              <Select 
+                value={lead.status || 'pending'} 
+                onValueChange={(value) => updateStatusMutation.mutate({ id: lead.id, status: value })}
+              >
+                <SelectTrigger className="w-[130px] h-8 text-xs">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="pending">Pending</SelectItem>
+                  <SelectItem value="paid">Paid</SelectItem>
+                  <SelectItem value="confirmed">Confirmed</SelectItem>
+                  <SelectItem value="cancelled">Cancelled</SelectItem>
+                </SelectContent>
+              </Select>
+            </TableCell>
+            <TableCell className="text-right">
+              <Button 
+                variant="ghost" 
+                size="icon" 
+                className="text-destructive hover:text-destructive hover:bg-destructive/10"
+                onClick={() => {
+                  if (confirm("Are you sure you want to delete this entry?")) {
+                    deleteLeadMutation.mutate(lead.id);
+                  }
+                }}
+              >
+                <Trash2 className="h-4 w-4" />
+              </Button>
+            </TableCell>
+          </TableRow>
+        ))}
+      </TableBody>
+    </Table>
+  );
+
   return (
     <div className="container mx-auto pt-24 pb-20 px-6">
-      <h1 className="text-4xl font-serif font-bold text-primary mb-8">Admin Dashboard</h1>
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-8">
+        <h1 className="text-4xl font-serif font-bold text-primary">Admin Dashboard</h1>
+        <div className="relative w-full md:w-72">
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+          <Input 
+            placeholder="Search across all tables..." 
+            value={searchTerm}
+            onChange={(e) => setSearchTerm(e.target.value)}
+            className="pl-9"
+          />
+        </div>
+      </div>
       
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
         {cohortsStatus?.map(cohort => (
@@ -163,96 +265,52 @@ export default function AdminDashboard() {
         ))}
       </div>
 
-      <Card>
-        <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-7">
-          <CardTitle>Recent Registrations</CardTitle>
-          <div className="relative w-72">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-            <Input 
-              placeholder="Search registrations..." 
-              value={searchTerm}
-              onChange={(e) => setSearchTerm(e.target.value)}
-              className="pl-9"
-            />
-          </div>
-        </CardHeader>
-        <CardContent>
-          <Table>
-            <TableHeader>
-              <TableRow>
-                <TableHead onClick={() => requestSort('parentName')} className="cursor-pointer hover:text-primary">
-                  <div className="flex items-center gap-2">Name <ArrowUpDown className="h-4 w-4" /></div>
-                </TableHead>
-                <TableHead onClick={() => requestSort('email')} className="cursor-pointer hover:text-primary">
-                  <div className="flex items-center gap-2">Email <ArrowUpDown className="h-4 w-4" /></div>
-                </TableHead>
-                <TableHead onClick={() => requestSort('programInterest')} className="cursor-pointer hover:text-primary">
-                  <div className="flex items-center gap-2">Program <ArrowUpDown className="h-4 w-4" /></div>
-                </TableHead>
-                <TableHead onClick={() => requestSort('cohortId')} className="cursor-pointer hover:text-primary">
-                  <div className="flex items-center gap-2">Cohort <ArrowUpDown className="h-4 w-4" /></div>
-                </TableHead>
-                <TableHead onClick={() => requestSort('status')} className="cursor-pointer hover:text-primary">
-                  <div className="flex items-center gap-2">Status <ArrowUpDown className="h-4 w-4" /></div>
-                </TableHead>
-                <TableHead className="text-right">Actions</TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {filteredAndSortedLeads.map((lead) => (
-                <TableRow key={lead.id}>
-                  <TableCell className="font-medium">{lead.parentName}</TableCell>
-                  <TableCell>{lead.email}</TableCell>
-                  <TableCell>
-                    <Badge variant="outline" className="bg-secondary/20">
-                      {lead.programInterest}
-                    </Badge>
-                  </TableCell>
-                  <TableCell>
-                    {lead.cohortId ? (
-                      <Badge variant="outline" className="bg-primary/5">
-                        {lead.cohortId}
-                      </Badge>
-                    ) : (
-                      <span className="text-muted-foreground italic text-sm">General Inquiry</span>
-                    )}
-                  </TableCell>
-                  <TableCell>
-                    <Select 
-                      value={lead.status || 'pending'} 
-                      onValueChange={(value) => updateStatusMutation.mutate({ id: lead.id, status: value })}
-                    >
-                      <SelectTrigger className="w-[130px] h-8 text-xs">
-                        <SelectValue />
-                      </SelectTrigger>
-                      <SelectContent>
-                        <SelectItem value="pending">Pending</SelectItem>
-                        <SelectItem value="paid">Paid</SelectItem>
-                        <SelectItem value="confirmed">Confirmed</SelectItem>
-                        <SelectItem value="cancelled">Cancelled</SelectItem>
-                      </SelectContent>
-                    </Select>
-                  </TableCell>
-                  <TableCell className="text-right">
-                    <Button 
-                      variant="ghost" 
-                      size="icon" 
-                      className="text-destructive hover:text-destructive hover:bg-destructive/10"
-                      onClick={() => {
-                        if (confirm("Are you sure you want to delete this registration?")) {
-                          deleteLeadMutation.mutate(lead.id);
-                        }
-                      }}
-                    >
-                      <Trash2 className="h-4 w-4" />
-                    </Button>
-                  </TableCell>
-                </TableRow>
-              ))}
-            </TableBody>
-          </Table>
-        </CardContent>
-      </Card>
+      <Tabs defaultValue="registrations" className="space-y-6">
+        <TabsList className="bg-secondary/10 p-1 rounded-xl">
+          <TabsTrigger value="registrations" className="rounded-lg px-6">
+            Program Registrations ({categorizedLeads.registrations.length})
+          </TabsTrigger>
+          <TabsTrigger value="contact" className="rounded-lg px-6">
+            Contact Inquiries ({categorizedLeads.contactInquiries.length})
+          </TabsTrigger>
+          <TabsTrigger value="general" className="rounded-lg px-6">
+            Other Inquiries ({categorizedLeads.generalInquiries.length})
+          </TabsTrigger>
+        </TabsList>
+
+        <TabsContent value="registrations">
+          <Card>
+            <CardHeader>
+              <CardTitle>Cohort Enrollments</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <LeadTable data={categorizedLeads.registrations} />
+            </CardContent>
+          </Card>
+        </TabsContent>
+
+        <TabsContent value="contact">
+          <Card>
+            <CardHeader>
+              <CardTitle>General Contact Form Messages</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <LeadTable data={categorizedLeads.contactInquiries} showCohort={false} />
+            </CardContent>
+          </Card>
+        </TabsContent>
+
+        <TabsContent value="general">
+          <Card>
+            <CardHeader>
+              <CardTitle>Other Leads & Inquiries</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <LeadTable data={categorizedLeads.generalInquiries} showCohort={false} />
+            </CardContent>
+          </Card>
+        </TabsContent>
+      </Tabs>
     </div>
   );
 }
