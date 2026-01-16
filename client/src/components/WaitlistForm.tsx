@@ -153,10 +153,13 @@ export function WaitlistForm({
               render={({ field }) => (
                 <FormItem>
                   <FormLabel>Select Cohort Size</FormLabel>
-                  <Select onValueChange={field.onChange} value={field.value || undefined}>
-                    <FormControl>
-                      <SelectTrigger className="py-6 rounded-xl bg-white">
-                        <SelectValue placeholder="Select a cohort" />
+                   <Select onValueChange={field.onChange}                             value={field.value || undefined}
+                    >
+                  <FormControl>
+                   <SelectTrigger className="py-6 rounded-                                   xl bg-white"
+                     >
+                   <SelectValue placeholder="Select a                                      cohort" 
+                     />
                       </SelectTrigger>
                     </FormControl>
                     <SelectContent className="bg-white z-[9999]">

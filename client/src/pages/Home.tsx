@@ -79,7 +79,7 @@ export default function Home() {
               <img 
                 src="https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?q=80&w=1200&auto=format&fit=crop" 
                 alt="Sunlight filtering through leaves" 
-                className="rounded-[2rem] shadow-2xl"
+                className="rounded-[2rem] shadow-2xl relative lg:h-[500px] w-[500px]"
               />
               <div className="absolute -bottom-8 -right-8 bg-secondary p-8 rounded-[2rem] shadow-lg md:block">
                 <p className="font-serif text-2xl font-bold text-secondary-foreground">
@@ -132,7 +132,7 @@ export default function Home() {
         <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-5" />
         
         <div className="container mx-auto px-6 relative z-10 text-center">
-          <span className="text-primary font-medium tracking-widest uppercase text-sm mb-4 block">Currently Enrolling</span>
+          <span className="inline-block px-4 py-1.5 rounded-full bg-secondary text-secondary-foreground text-sm font-semibold tracking-wide mb-6">Currently Enrolling</span>
           <h2 className="text-3xl md:text-5xl font-serif font-bold mb-6 text-primary">Noor Within - Finding Your Feelings</h2>
           <p className="text-primary/90 max-w-2xl mx-auto text-lg mb-10">
             A 4-week transformative journey for girls aged 8-13. 
@@ -148,7 +148,7 @@ export default function Home() {
       </section>
 
       {/* Quick Contact / Newsletter */}
-      <section className="py-24 bg-background">
+      <section className="py-24 bg-white">
         <div className="container mx-auto px-6">
           <div className="max-w-3xl mx-auto text-center mb-16">
             <h2 className="text-3xl md:text-4xl font-serif font-bold text-primary mb-4">
@@ -160,7 +160,10 @@ export default function Home() {
           </div>
           
           <div className="max-w-2xl mx-auto">
-            <WaitlistForm />
+            <WaitlistForm 
+              title="Sign Up"
+              description = ""
+              buttonText = "Sign Up"/>
           </div>
         </div>
       </section>
