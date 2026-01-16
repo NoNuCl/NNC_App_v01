@@ -11,6 +11,7 @@ export interface IStorage {
   getCohortCount(cohortId: string): Promise<number>;
   getAllLeads(): Promise<Lead[]>;
   updateLeadStatus(id: number, status: string): Promise<Lead>;
+  deleteLead(id: number): Promise<void>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -38,6 +39,10 @@ export class DatabaseStorage implements IStorage {
       .where(eq(leads.id, id))
       .returning();
     return lead;
+  }
+
+  async deleteLead(id: number): Promise<void> {
+    await db.delete(leads).where(eq(leads.id, id));
   }
 }
 

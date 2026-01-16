@@ -68,6 +68,16 @@ export async function registerRoutes(
     res.json(leads);
   });
 
+  app.delete("/api/admin/leads/:id", async (req, res) => {
+    try {
+      const id = parseInt(req.params.id);
+      await storage.deleteLead(id);
+      res.sendStatus(204);
+    } catch (err) {
+      res.status(500).json({ message: "Failed to delete lead" });
+    }
+  });
+
   app.patch("/api/admin/leads/:id", async (req, res) => {
     const id = parseInt(req.params.id);
     const { status } = req.body;

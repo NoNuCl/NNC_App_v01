@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import { useQuery, useMutation } from "@tanstack/react-query";
 import { Lead } from "@shared/schema";
 import { apiRequest, queryClient } from "@/lib/queryClient";
@@ -14,12 +14,15 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
-import { Loader2, CheckCircle, Mail, Lock } from "lucide-react";
+import { Loader2, CheckCircle, Mail, Lock, Trash2, ArrowUpDown, Search } from "lucide-react";
 
 export default function AdminDashboard() {
   const [password, setPassword] = useState("");
   const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [searchTerm, setSearchTerm] = useState("");
+  const [sortConfig, setSortConfig] = useState<{ key: keyof Lead; direction: 'asc' | 'desc' } | null>(null);
   const { toast } = useToast();
 
   const handleLogin = (e: React.FormEvent) => {
@@ -55,6 +58,59 @@ export default function AdminDashboard() {
       toast({ title: "Status Updated" });
     }
   });
+
+  const deleteLeadMutation = useMutation({
+    mutationFn: async (id: number) => {
+      await apiRequest("DELETE", `/api/admin/leads/${id}`);
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/admin/leads"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/cohorts/status"] });
+      toast({ title: "Lead Deleted" });
+    },
+    onError: (error: Error) => {
+      toast({
+        variant: "destructive",
+        title: "Error",
+        description: error.message,
+      });
+    }
+  });
+
+  const requestSort = (key: keyof Lead) => {
+    let direction: 'asc' | 'desc' = 'asc';
+    if (sortConfig && sortConfig.key === key && sortConfig.direction === 'asc') {
+      direction = 'desc';
+    }
+    setSortConfig({ key, direction });
+  };
+
+  const filteredAndSortedLeads = useMemo(() => {
+    if (!leads) return [];
+    
+    let result = leads.filter(lead => 
+      lead.parentName.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      lead.email.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      lead.programInterest?.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      lead.cohortId?.toLowerCase().includes(searchTerm.toLowerCase())
+    );
+
+    if (sortConfig) {
+      result.sort((a, b) => {
+        const aValue = a[sortConfig.key];
+        const bValue = b[sortConfig.key];
+        
+        if (aValue === bValue) return 0;
+        if (aValue === null || aValue === undefined) return 1;
+        if (bValue === null || bValue === undefined) return -1;
+        
+        const comparison = aValue < bValue ? -1 : 1;
+        return sortConfig.direction === 'asc' ? comparison : -comparison;
+      });
+    }
+    
+    return result;
+  }, [leads, searchTerm, sortConfig]);
 
   if (!isAuthenticated) {
     return (
@@ -97,7 +153,7 @@ export default function AdminDashboard() {
         {cohortsStatus?.map(cohort => (
           <Card key={cohort.id}>
             <CardHeader className="pb-2">
-              <CardTitle className="text-lg">{cohort.name}</CardTitle>
+              <CardTitle className="text-lg">{cohort.name || cohort.id}</CardTitle>
             </CardHeader>
             <CardContent>
               <div className="text-2xl font-bold">{cohort.currentCount} / {cohort.capacity}</div>
@@ -108,23 +164,42 @@ export default function AdminDashboard() {
       </div>
 
       <Card>
-        <CardHeader>
+        <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-7">
           <CardTitle>Recent Registrations</CardTitle>
+          <div className="relative w-72">
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+            <Input 
+              placeholder="Search registrations..." 
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
+              className="pl-9"
+            />
+          </div>
         </CardHeader>
         <CardContent>
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead>Name</TableHead>
-                <TableHead>Email</TableHead>
-                <TableHead>Program</TableHead>
-                <TableHead>Cohort</TableHead>
-                <TableHead>Status</TableHead>
-                <TableHead>Actions</TableHead>
+                <TableHead onClick={() => requestSort('parentName')} className="cursor-pointer hover:text-primary">
+                  <div className="flex items-center gap-2">Name <ArrowUpDown className="h-4 w-4" /></div>
+                </TableHead>
+                <TableHead onClick={() => requestSort('email')} className="cursor-pointer hover:text-primary">
+                  <div className="flex items-center gap-2">Email <ArrowUpDown className="h-4 w-4" /></div>
+                </TableHead>
+                <TableHead onClick={() => requestSort('programInterest')} className="cursor-pointer hover:text-primary">
+                  <div className="flex items-center gap-2">Program <ArrowUpDown className="h-4 w-4" /></div>
+                </TableHead>
+                <TableHead onClick={() => requestSort('cohortId')} className="cursor-pointer hover:text-primary">
+                  <div className="flex items-center gap-2">Cohort <ArrowUpDown className="h-4 w-4" /></div>
+                </TableHead>
+                <TableHead onClick={() => requestSort('status')} className="cursor-pointer hover:text-primary">
+                  <div className="flex items-center gap-2">Status <ArrowUpDown className="h-4 w-4" /></div>
+                </TableHead>
+                <TableHead className="text-right">Actions</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
-              {leads?.map((lead) => (
+              {filteredAndSortedLeads.map((lead) => (
                 <TableRow key={lead.id}>
                   <TableCell className="font-medium">{lead.parentName}</TableCell>
                   <TableCell>{lead.email}</TableCell>
@@ -143,28 +218,34 @@ export default function AdminDashboard() {
                     )}
                   </TableCell>
                   <TableCell>
-                    <Badge variant={lead.status === 'confirmed' ? 'default' : lead.status === 'paid' ? 'outline' : 'secondary'}>
-                      {lead.status}
-                    </Badge>
+                    <Select 
+                      value={lead.status || 'pending'} 
+                      onValueChange={(value) => updateStatusMutation.mutate({ id: lead.id, status: value })}
+                    >
+                      <SelectTrigger className="w-[130px] h-8 text-xs">
+                        <SelectValue />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="pending">Pending</SelectItem>
+                        <SelectItem value="paid">Paid</SelectItem>
+                        <SelectItem value="confirmed">Confirmed</SelectItem>
+                        <SelectItem value="cancelled">Cancelled</SelectItem>
+                      </SelectContent>
+                    </Select>
                   </TableCell>
-                  <TableCell className="flex gap-2">
-                    {lead.status === 'pending' && (
-                      <Button 
-                        size="sm" 
-                        variant="outline"
-                        onClick={() => updateStatusMutation.mutate({ id: lead.id, status: 'paid' })}
-                      >
-                        <Mail className="w-4 h-4 mr-2" /> Mark Paid
-                      </Button>
-                    )}
-                    {lead.status === 'paid' && (
-                      <Button 
-                        size="sm"
-                        onClick={() => updateStatusMutation.mutate({ id: lead.id, status: 'confirmed' })}
-                      >
-                        <CheckCircle className="w-4 h-4 mr-2" /> Confirm Spot
-                      </Button>
-                    )}
+                  <TableCell className="text-right">
+                    <Button 
+                      variant="ghost" 
+                      size="icon" 
+                      className="text-destructive hover:text-destructive hover:bg-destructive/10"
+                      onClick={() => {
+                        if (confirm("Are you sure you want to delete this registration?")) {
+                          deleteLeadMutation.mutate(lead.id);
+                        }
+                      }}
+                    >
+                      <Trash2 className="h-4 w-4" />
+                    </Button>
                   </TableCell>
                 </TableRow>
               ))}
