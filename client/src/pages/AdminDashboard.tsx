@@ -17,13 +17,22 @@ import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useToast } from "@/hooks/use-toast";
-import { Loader2, CheckCircle, Mail, Lock, Trash2, ArrowUpDown, Search } from "lucide-react";
+import { Loader2, CheckCircle, Mail, Lock, Trash2, ArrowUpDown, Search, ChevronLeft, ChevronRight } from "lucide-react";
+
+const ITEMS_PER_PAGE = 10;
 
 export default function AdminDashboard() {
   const [password, setPassword] = useState("");
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [searchTerm, setSearchTerm] = useState("");
+  const [statusFilter, setStatusFilter] = useState<string>("all");
   const [sortConfig, setSortConfig] = useState<{ key: keyof Lead; direction: 'asc' | 'desc' } | null>(null);
+  const [pages, setPages] = useState<Record<string, number>>({
+    registrations: 1,
+    contact: 1,
+    general: 1
+  });
+  
   const { toast } = useToast();
 
   const handleLogin = (e: React.FormEvent) => {
@@ -87,13 +96,17 @@ export default function AdminDashboard() {
   };
 
   const processLeads = (leadsToProcess: Lead[]) => {
-    let result = leadsToProcess.filter(lead => 
-      lead.parentName.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      lead.email.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      lead.programInterest?.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      lead.cohortId?.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      lead.message?.toLowerCase().includes(searchTerm.toLowerCase())
-    );
+    let result = leadsToProcess.filter(lead => {
+      const matchesSearch = lead.parentName.toLowerCase().includes(searchTerm.toLowerCase()) ||
+        lead.email.toLowerCase().includes(searchTerm.toLowerCase()) ||
+        lead.programInterest?.toLowerCase().includes(searchTerm.toLowerCase()) ||
+        lead.cohortId?.toLowerCase().includes(searchTerm.toLowerCase()) ||
+        lead.message?.toLowerCase().includes(searchTerm.toLowerCase());
+      
+      const matchesStatus = statusFilter === "all" || lead.status === statusFilter;
+      
+      return matchesSearch && matchesStatus;
+    });
 
     if (sortConfig) {
       result.sort((a, b) => {
@@ -120,7 +133,7 @@ export default function AdminDashboard() {
       contactInquiries: processLeads(leads.filter(l => l.cohortId === null && l.programInterest === 'general')),
       generalInquiries: processLeads(leads.filter(l => l.cohortId === null && l.programInterest !== 'general')),
     };
-  }, [leads, searchTerm, sortConfig]);
+  }, [leads, searchTerm, sortConfig, statusFilter]);
 
   if (!isAuthenticated) {
     return (
@@ -155,99 +168,168 @@ export default function AdminDashboard() {
 
   if (isLoading) return <div className="flex justify-center p-20"><Loader2 className="animate-spin" /></div>;
 
-  const LeadTable = ({ data, showCohort = true }: { data: Lead[], showCohort?: boolean }) => (
-    <Table>
-      <TableHeader>
-        <TableRow>
-          <TableHead onClick={() => requestSort('parentName')} className="cursor-pointer hover:text-primary">
-            <div className="flex items-center gap-2">Name <ArrowUpDown className="h-4 w-4" /></div>
-          </TableHead>
-          <TableHead onClick={() => requestSort('email')} className="cursor-pointer hover:text-primary">
-            <div className="flex items-center gap-2">Email <ArrowUpDown className="h-4 w-4" /></div>
-          </TableHead>
-          <TableHead onClick={() => requestSort('programInterest')} className="cursor-pointer hover:text-primary">
-            <div className="flex items-center gap-2">Program <ArrowUpDown className="h-4 w-4" /></div>
-          </TableHead>
-          {showCohort && (
-            <TableHead onClick={() => requestSort('cohortId')} className="cursor-pointer hover:text-primary">
-              <div className="flex items-center gap-2">Cohort <ArrowUpDown className="h-4 w-4" /></div>
-            </TableHead>
-          )}
-          <TableHead onClick={() => requestSort('status')} className="cursor-pointer hover:text-primary">
-            <div className="flex items-center gap-2">Status <ArrowUpDown className="h-4 w-4" /></div>
-          </TableHead>
-          <TableHead className="text-right">Actions</TableHead>
-        </TableRow>
-      </TableHeader>
-      <TableBody>
-        {data.map((lead) => (
-          <TableRow key={lead.id}>
-            <TableCell className="font-medium">{lead.parentName}</TableCell>
-            <TableCell>{lead.email}</TableCell>
-            <TableCell>
-              <Badge variant="outline" className="bg-secondary/20">
-                {lead.programInterest}
-              </Badge>
-            </TableCell>
-            {showCohort && (
-              <TableCell>
-                {lead.cohortId ? (
-                  <Badge variant="outline" className="bg-primary/5">
-                    {lead.cohortId}
+  const Pagination = ({ totalItems, currentPage, onPageChange }: { totalItems: number, currentPage: number, onPageChange: (page: number) => void }) => {
+    const totalPages = Math.ceil(totalItems / ITEMS_PER_PAGE);
+    if (totalPages <= 1) return null;
+
+    return (
+      <div className="flex items-center justify-between px-2 py-4 border-t">
+        <div className="text-sm text-muted-foreground">
+          Showing {Math.min(totalItems, (currentPage - 1) * ITEMS_PER_PAGE + 1)} to {Math.min(totalItems, currentPage * ITEMS_PER_PAGE)} of {totalItems} entries
+        </div>
+        <div className="flex items-center gap-2">
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={() => onPageChange(currentPage - 1)}
+            disabled={currentPage === 1}
+          >
+            <ChevronLeft className="h-4 w-4" />
+          </Button>
+          <div className="text-sm font-medium">
+            Page {currentPage} of {totalPages}
+          </div>
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={() => onPageChange(currentPage + 1)}
+            disabled={currentPage === totalPages}
+          >
+            <ChevronRight className="h-4 w-4" />
+          </Button>
+        </div>
+      </div>
+    );
+  };
+
+  const LeadTable = ({ data, showCohort = true, tabKey }: { data: Lead[], showCohort?: boolean, tabKey: string }) => {
+    const currentPage = pages[tabKey] || 1;
+    const paginatedData = data.slice((currentPage - 1) * ITEMS_PER_PAGE, currentPage * ITEMS_PER_PAGE);
+
+    return (
+      <div className="space-y-4">
+        <Table>
+          <TableHeader>
+            <TableRow>
+              <TableHead onClick={() => requestSort('parentName')} className="cursor-pointer hover:text-primary">
+                <div className="flex items-center gap-2">Name <ArrowUpDown className="h-4 w-4" /></div>
+              </TableHead>
+              <TableHead onClick={() => requestSort('email')} className="cursor-pointer hover:text-primary">
+                <div className="flex items-center gap-2">Email <ArrowUpDown className="h-4 w-4" /></div>
+              </TableHead>
+              <TableHead onClick={() => requestSort('programInterest')} className="cursor-pointer hover:text-primary">
+                <div className="flex items-center gap-2">Program <ArrowUpDown className="h-4 w-4" /></div>
+              </TableHead>
+              {showCohort && (
+                <TableHead onClick={() => requestSort('cohortId')} className="cursor-pointer hover:text-primary">
+                  <div className="flex items-center gap-2">Cohort <ArrowUpDown className="h-4 w-4" /></div>
+                </TableHead>
+              )}
+              <TableHead onClick={() => requestSort('status')} className="cursor-pointer hover:text-primary">
+                <div className="flex items-center gap-2">Status <ArrowUpDown className="h-4 w-4" /></div>
+              </TableHead>
+              <TableHead className="text-right">Actions</TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            {paginatedData.map((lead) => (
+              <TableRow key={lead.id}>
+                <TableCell className="font-medium">{lead.parentName}</TableCell>
+                <TableCell>{lead.email}</TableCell>
+                <TableCell>
+                  <Badge variant="outline" className="bg-secondary/20">
+                    {lead.programInterest}
                   </Badge>
-                ) : (
-                  <span className="text-muted-foreground italic text-sm">N/A</span>
+                </TableCell>
+                {showCohort && (
+                  <TableCell>
+                    {lead.cohortId ? (
+                      <Badge variant="outline" className="bg-primary/5">
+                        {lead.cohortId}
+                      </Badge>
+                    ) : (
+                      <span className="text-muted-foreground italic text-sm">N/A</span>
+                    )}
+                  </TableCell>
                 )}
-              </TableCell>
-            )}
-            <TableCell>
-              <Select 
-                value={lead.status || 'pending'} 
-                onValueChange={(value) => updateStatusMutation.mutate({ id: lead.id, status: value })}
-              >
-                <SelectTrigger className="w-[130px] h-8 text-xs">
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="pending">Pending</SelectItem>
-                  <SelectItem value="paid">Paid</SelectItem>
-                  <SelectItem value="confirmed">Confirmed</SelectItem>
-                  <SelectItem value="cancelled">Cancelled</SelectItem>
-                </SelectContent>
-              </Select>
-            </TableCell>
-            <TableCell className="text-right">
-              <Button 
-                variant="ghost" 
-                size="icon" 
-                className="text-destructive hover:text-destructive hover:bg-destructive/10"
-                onClick={() => {
-                  if (confirm("Are you sure you want to delete this entry?")) {
-                    deleteLeadMutation.mutate(lead.id);
-                  }
-                }}
-              >
-                <Trash2 className="h-4 w-4" />
-              </Button>
-            </TableCell>
-          </TableRow>
-        ))}
-      </TableBody>
-    </Table>
-  );
+                <TableCell>
+                  <Select 
+                    value={lead.status || 'pending'} 
+                    onValueChange={(value) => updateStatusMutation.mutate({ id: lead.id, status: value })}
+                  >
+                    <SelectTrigger className="w-[130px] h-8 text-xs">
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="pending">Pending</SelectItem>
+                      <SelectItem value="paid">Paid</SelectItem>
+                      <SelectItem value="confirmed">Confirmed</SelectItem>
+                      <SelectItem value="cancelled">Cancelled</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </TableCell>
+                <TableCell className="text-right">
+                  <Button 
+                    variant="ghost" 
+                    size="icon" 
+                    className="text-destructive hover:text-destructive hover:bg-destructive/10"
+                    onClick={() => {
+                      if (confirm("Are you sure you want to delete this entry?")) {
+                        deleteLeadMutation.mutate(lead.id);
+                      }
+                    }}
+                  >
+                    <Trash2 className="h-4 w-4" />
+                  </Button>
+                </TableCell>
+              </TableRow>
+            ))}
+          </TableBody>
+        </Table>
+        <Pagination 
+          totalItems={data.length} 
+          currentPage={currentPage} 
+          onPageChange={(page) => setPages(prev => ({ ...prev, [tabKey]: page }))} 
+        />
+      </div>
+    );
+  };
 
   return (
     <div className="container mx-auto pt-24 pb-20 px-6">
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-8">
         <h1 className="text-4xl font-serif font-bold text-primary">Admin Dashboard</h1>
-        <div className="relative w-full md:w-72">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-          <Input 
-            placeholder="Search across all tables..." 
-            value={searchTerm}
-            onChange={(e) => setSearchTerm(e.target.value)}
-            className="pl-9"
-          />
+        <div className="flex flex-col sm:flex-row gap-4 w-full md:w-auto">
+          <div className="relative w-full sm:w-64">
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+            <Input 
+              placeholder="Search all tables..." 
+              value={searchTerm}
+              onChange={(e) => {
+                setSearchTerm(e.target.value);
+                setPages({ registrations: 1, contact: 1, general: 1 });
+              }}
+              className="pl-9"
+            />
+          </div>
+          <Select 
+            value={statusFilter} 
+            onValueChange={(value) => {
+              setStatusFilter(value);
+              setPages({ registrations: 1, contact: 1, general: 1 });
+            }}
+          >
+            <SelectTrigger className="w-full sm:w-[150px]">
+              <SelectValue placeholder="Filter Status" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="all">All Statuses</SelectItem>
+              <SelectItem value="pending">Pending</SelectItem>
+              <SelectItem value="paid">Paid</SelectItem>
+              <SelectItem value="confirmed">Confirmed</SelectItem>
+              <SelectItem value="cancelled">Cancelled</SelectItem>
+            </SelectContent>
+          </Select>
         </div>
       </div>
       
@@ -284,7 +366,7 @@ export default function AdminDashboard() {
               <CardTitle>Cohort Enrollments</CardTitle>
             </CardHeader>
             <CardContent>
-              <LeadTable data={categorizedLeads.registrations} />
+              <LeadTable data={categorizedLeads.registrations} tabKey="registrations" />
             </CardContent>
           </Card>
         </TabsContent>
@@ -295,7 +377,7 @@ export default function AdminDashboard() {
               <CardTitle>General Contact Form Messages</CardTitle>
             </CardHeader>
             <CardContent>
-              <LeadTable data={categorizedLeads.contactInquiries} showCohort={false} />
+              <LeadTable data={categorizedLeads.contactInquiries} showCohort={false} tabKey="contact" />
             </CardContent>
           </Card>
         </TabsContent>
@@ -306,7 +388,7 @@ export default function AdminDashboard() {
               <CardTitle>Other Leads & Inquiries</CardTitle>
             </CardHeader>
             <CardContent>
-              <LeadTable data={categorizedLeads.generalInquiries} showCohort={false} />
+              <LeadTable data={categorizedLeads.generalInquiries} showCohort={false} tabKey="general" />
             </CardContent>
           </Card>
         </TabsContent>
