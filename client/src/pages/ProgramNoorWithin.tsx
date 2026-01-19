@@ -14,33 +14,33 @@ const COHORTS = [
     capacity: 6,
     status: 'open',
     isPopular: true,
-    offerings: ["4 Live Sessions (90 mins each)", "Digital Workbook Delivered", "Extra Resource Kit", "Weekly Parent Summary"]
+    offerings: ["4 Live Sessions (90 mins each)","Time: Saturdays 6:00pm - 7:30pm PKT", "Digital Workbook Delivered", "Extra Resource Kit", "Weekly Parent Summary"]
   },
   { 
     id: 'medium', 
     name: 'February (Weekday)', 
-    price: '20,000', 
+    price: '100', 
     capacity: 12,
     status: 'open',
     isPopular: false,
-    offerings: ["4 Live Sessions (90 mins each)", "Digital Workbook Delivered", "Extra Resource Kit", "Weekly Parent Summary"]
+    offerings: ["4 Live Sessions (90 mins each)", "Time: Wednesdays 6:00pm - 7:30pm PKT", "Digital Workbook Delivered", "Extra Resource Kit", "Weekly Parent Summary"]
   },{ 
     id: 'x-large', 
     name: 'April 2026 (Weekend)', 
-    price: '20,000', 
+    price: '100', 
     capacity: 6,
-    status: 'open',
+    status: 'coming_soon',
     isPopular: false,
-    offerings: ["4 Live Sessions (90 mins each)", "Digital Workbook Delivered", "Extra Resource Kit", "Weekly Parent Summary"]
+    offerings: ["4 Live Sessions (90 mins each)", "Time: Saturdays 6:00pm - 7:30pm PKT" ,"Digital Workbook Delivered", "Extra Resource Kit", "Weekly Parent Summary"]
   },
   { 
     id: 'large', 
     name: 'January 2026 (Weekend)', 
-    price: '20,000', 
+    price: '100', 
     capacity: 6,
     status: 'open',
     isPopular: false,
-    offerings: ["4 Live Sessions (90 mins each)", "Digital Workbook Delivered", "Extra Resource Kit", "Weekly Parent Summary"]
+    offerings: ["4 Live Sessions (90 mins each)", "Time: Saturdays 6:30pm - 8:00pm PKT", "Digital Workbook Delivered", "Extra Resource Kit", "Weekly Parent Summary"]
   },
 ];
 
@@ -280,8 +280,8 @@ export default function ProgramNoorWithin() {
                     </span>
                   </div>
 
-                  <h3 className="text-xl font-bold text-primary mb-2">{cohort.name}</h3>
-                  <div className="text-3xl font-serif font-bold text-foreground mb-4">{cohort.price} USD</div>
+                  <h3 className="text-3xl font-bold text-primary mb-2">{cohort.name}</h3>
+                  <div className="text-xl font-serif font-bold text-foreground mb-4">{cohort.price} USD</div>
                   <div className="text-muted-foreground mb-8 pb-8 border-b">
                     {cohort.status === 'open' && !isFull ? (
                       <span>Spots available ({cohort.capacity - (statusData?.currentCount || 0)} remaining)</span>

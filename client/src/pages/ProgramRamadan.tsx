@@ -9,17 +9,17 @@ import { useQuery } from "@tanstack/react-query";
 const COHORTS = [
   { 
     id: 'ramadan-small', 
-    name: 'Ramadan Weekend', 
-    price: '15,000', 
+    name: 'Ramadan (Weekend)', 
+    price: '100', 
     capacity: 6,
-    status: 'open',
-    isPopular: true,
-    offerings: ["Ramadan Daily Sessions", "Printed Guidebook", "Digital Resources"]
+    status: 'coming_soon',
+    isPopular: false,
+    offerings: ["Ramadan Live Weekly Sessions", "Digital Guidebook", "Digital Resources"]
   },
   { 
     id: 'ramadan-medium', 
-    name: 'Ramadan Weekday', 
-    price: '10,000', 
+    name: 'Ramadan (Weekday)', 
+    price: '100', 
     capacity: 12,
     status: 'coming_soon',
     isPopular: false,
@@ -259,8 +259,8 @@ export default function ProgramRamadan() {
                     </span>
                   </div>
 
-                  <h3 className="text-xl font-bold text-primary mb-2">{cohort.name}</h3>
-                  <div className="text-3xl font-serif font-bold text-foreground mb-4">{cohort.price} PKR</div>
+                  <h3 className="text-3xl font-bold text-primary mb-2">{cohort.name}</h3>
+                  <div className="text-xl font-serif font-bold text-foreground mb-4">{cohort.price} USD</div>
                   <div className="text-muted-foreground mb-8 pb-8 border-b">
                     {cohort.status === 'open' && !isFull ? (
                       <span>Spots available ({cohort.capacity - (statusData?.currentCount || 0)} remaining)</span>
@@ -281,8 +281,23 @@ export default function ProgramRamadan() {
             })}
           </FlexibleGrid>
         </div>
-
-        <div className="max-w-2xl mx-auto" id="register">
+        
+        <div className="bg-primary/5 p-8 rounded-2xl border border-primary/10 max-w-4xl mx-auto mt-20">
+          <h3 className="font-serif text-2xl font-bold text-primary mb-4">Registration Process</h3>
+          <p className="text-muted-foreground text-lg leading-relaxed mb-6">
+            1. Fill the application form below.<br/>
+            2. Receive registration/payment details via email.<br/>
+            3. Upon successful registration, participants will receive workshop materials.
+          </p>
+          <div className="pt-6 border-t border-primary/10">
+            <h4 className="font-bold text-primary mb-2">Sibling Discount</h4>
+            <p className="text-muted-foreground">
+              Register two or more siblings and receive a <span className="font-bold text-accent">25% discount</span> on additional registrations.
+            </p>
+          </div>
+        </div>
+        
+        <div className="max-w-2xl mx-auto mt-20" id="register">
           <h2 className="text-3xl font-serif font-bold text-primary text-center mb-8">Secure Your Spot</h2>
           <ProgramRegistrationForm 
             programInterest="Ramadan Program" 

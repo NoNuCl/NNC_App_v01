@@ -12,8 +12,8 @@ const programs = [
   },
   {
     id: "ramadan",
-    title: "Ramadan Program",
-    status: ["enrolling", "seasonal"],
+    title: "Anchored in Ramadan",
+    status: ["coming_soon", "seasonal"],
     desc: "Specialized program designed to enrich your spiritual journey during the blessed month of Ramadan.",
     link: "/programs/ramadan"
   },

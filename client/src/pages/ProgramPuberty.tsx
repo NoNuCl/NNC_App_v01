@@ -32,7 +32,7 @@ export default function ProgramPuberty() {
                 <div className="p-2 rounded-lg bg-secondary text-secondary-foreground">
                   <Clock className="w-5 h-5" />
                 </div>
-                Flexible Duration
+                8 Weeks
               </div>
               <div className="flex items-center gap-2 text-foreground font-medium">
                 <div className="p-2 rounded-lg bg-secondary text-secondary-foreground">
@@ -44,7 +44,7 @@ export default function ProgramPuberty() {
                 <div className="p-2 rounded-lg bg-secondary text-secondary-foreground">
                   <Calendar className="w-5 h-5" />
                 </div>
-                Online & In-person
+                Online (Zoom)
               </div>
             </div>
           </motion.div>
