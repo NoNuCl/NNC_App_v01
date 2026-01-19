@@ -9,30 +9,30 @@ import { useQuery } from "@tanstack/react-query";
 const COHORTS = [
   { 
     id: 'small', 
-    name: 'Small Cohort (6)', 
-    price: '17,500', 
+    name: 'February 2026', 
+    price: '20,000', 
     capacity: 6,
     status: 'open',
-    isPopular: true,
-    offerings: ["4 Live Sessions (90 mins each)", "Printed Workbook Delivered", "Physical Resource Kit", "Weekly Parent Summary"]
+    isPopular: false,
+    offerings: ["4 Live Sessions (90 mins each)", "Digital Workbook Delivered", "Extra Resource Kit", "Weekly Parent Summary"]
   },
   { 
     id: 'medium', 
-    name: 'Medium Cohort (12)', 
-    price: '12,000', 
+    name: 'April', 
+    price: '20,000', 
     capacity: 12,
-    status: 'coming_soon',
+    status: 'open',
     isPopular: false,
-    offerings: ["4 Live Sessions (90 mins each)", "Digital Workbook", "Resource Checklist", "Weekly Parent Summary"]
+    offerings: ["4 Live Sessions (90 mins each)", "Digital Workbook Delivered", "Extra Resource Kit", "Weekly Parent Summary"]
   },
   { 
     id: 'large', 
-    name: 'Large Cohort (20+)', 
-    price: '6,000', 
-    capacity: 20,
+    name: 'January 2026', 
+    price: '20,000', 
+    capacity: 6,
     status: 'closed',
     isPopular: false,
-    offerings: ["4 Live Sessions (90 mins each)", "Digital Workbook", "Weekly Parent Summary"]
+    offerings: ["4 Live Sessions (90 mins each)", "Digital Workbook Delivered", "Extra Resource Kit", "Weekly Parent Summary"]
   },
 ];
 
@@ -76,7 +76,7 @@ const FlexibleGrid = ({ children, count }: { children: React.ReactNode[], count:
 // Update these styles to change the look of the status badges
 const getStatusDisplay = (cohortStatus: string, isFull: boolean) => {
   if (cohortStatus === 'closed') return { text: "Registrations Closed", color: "text-destructive", bg: "bg-destructive/10" };
-  if (cohortStatus === 'coming_soon') return { text: "Coming Soon", color: "text-accent", bg: "bg-accent/10" };
+  if (cohortStatus === 'coming_soon') return { text: "Coming Soon", color: "text-primary", bg: "bg-accent/70" };
   if (isFull || cohortStatus === 'full') return { text: "Cohort Full", color: "text-orange-600", bg: "bg-orange-50" };
   return { text: "Registrations Open", color: "text-green-600", bg: "bg-green-50" };
 };
@@ -101,8 +101,7 @@ export default function ProgramNoorWithin() {
     "Develop a healthy vocabulary for complex emotions",
     "Learn practical calming techniques rooted in Sunnah",
     "Build confidence and positive self-identity",
-    "Connect with a supportive community of peers",
-    "Understand the 90-minute flow of interactive learning"
+    "Connect with a supportive community of peers"
   ];
 
   const curriculum = [

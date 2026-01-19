@@ -31,22 +31,22 @@ const getStatusDetails = (status: string) => {
     case "enrolling":
       return { 
         label: "Enrolling Now", 
-        badge: "bg-green-100 text-green-700 border-green-200"
+        badge: "bg-green-200 text-green-600 border-green-600"
       };
     case "coming_soon":
       return { 
         label: "Coming Soon", 
-        badge: "bg-blue-100 text-blue-700 border-blue-200"
+        badge: "bg-accent/80 text-primary border-primary/80"
       };
     case "seasonal":
       return { 
         label: "Seasonal", 
-        badge: "bg-amber-100 text-amber-700 border-amber-200"
+        badge: "bg-amber-100 text-amber-500 border-amber-500"
       };
     default:
       return { 
         label: status, 
-        badge: "bg-secondary/10 text-secondary"
+        badge: "bg-secondary/10 text-primary/80"
       };
   }
 };
@@ -66,8 +66,8 @@ export default function Programs() {
           {programs.map((program, idx) => {
             const isComingSoon = program.status.includes("coming_soon");
             const cardBg = isComingSoon 
-              ? "bg-white border border-border text-foreground" 
-              : "bg-primary text-white";
+              ? "bg-primary/30 text-primary" 
+              : "bg-white border border-border text-primary";
 
             return (
               <motion.div
@@ -84,7 +84,7 @@ export default function Programs() {
                       <div 
                         key={s}
                         className={`
-                          ${isComingSoon ? details.badge : 'bg-white/20 text-white border-white/30'}
+                          ${isComingSoon ? details.badge : details.badge}
                           px-3 py-1 rounded-full text-xs font-bold tracking-wider uppercase border
                         `}
                       >
@@ -97,7 +97,7 @@ export default function Programs() {
                 <h3 className={`text-2xl font-serif font-bold mb-4 ${isComingSoon ? 'text-primary' : 'text-inherit'}`}>
                   {program.title}
                 </h3>
-                <p className={`mb-8 leading-relaxed ${isComingSoon ? 'text-muted-foreground' : 'text-white/80'}`}>
+                <p className={`mb-8 leading-relaxed ${isComingSoon ? 'text-muted-foreground' : 'text-primary/90'}`}>
                   {program.desc}
                 </p>
                 
@@ -105,9 +105,9 @@ export default function Programs() {
                   <Link href={program.link}>
                     <button className={`
                       flex items-center gap-2 font-bold transition-all hover:gap-3
-                      ${isComingSoon ? 'text-accent' : 'text-white'}
+                      ${isComingSoon ? 'text-primary' : 'text-primary'}
                     `}>
-                      {isComingSoon ? "Notify Me When Ready" : "Learn More"} <ArrowRight className="w-4 h-4" />
+                      {isComingSoon ? "Notify Me When Ready" : "Enroll Now"} <ArrowRight className="w-4 h-4" />
                     </button>
                   </Link>
                 </div>
