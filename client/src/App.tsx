@@ -8,6 +8,7 @@ import NotFound from "@/pages/not-found";
 import Home from "@/pages/Home";
 import ProgramNoorWithin from "@/pages/ProgramNoorWithin";
 import ProgramRamadan from "@/pages/ProgramRamadan";
+import ProgramPuberty from "@/pages/ProgramPuberty";
 import Programs from "@/pages/Programs";
 import About from "@/pages/About";
 import Contact from "@/pages/Contact";
@@ -20,6 +21,7 @@ function Router() {
       <Route path="/programs" component={Programs} />
       <Route path="/programs/noor-within" component={ProgramNoorWithin} />
       <Route path="/programs/ramadan" component={ProgramRamadan} />
+      <Route path="/programs/puberty" component={ProgramPuberty} />
       <Route path="/about" component={About} />
       <Route path="/contact" component={Contact} />
       <Route path="/admin" component={AdminDashboard} />
