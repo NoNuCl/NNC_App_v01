@@ -6,21 +6,21 @@ const programs = [
   {
     id: "noor-within",
     title: "Noor Within",
-    status: "enrolling",
+    status: ["enrolling"],
     desc: "Our flagship 4-week workshop for girls 8-13. Connecting emotional literacy with Islamic values.",
     link: "/programs/noor-within"
   },
   {
     id: "ramadan",
     title: "Ramadan Program",
-    status: "enrolling",
+    status: ["enrolling", "seasonal"],
     desc: "Specialized program designed to enrich your spiritual journey during the blessed month of Ramadan.",
     link: "/programs/ramadan"
   },
   {
     id: "puberty",
     title: "Puberty & Adolescence",
-    status: "coming_soon",
+    status: ["coming_soon"],
     desc: "Navigating physical and emotional changes with dignity, modesty, and confidence.",
     link: "/programs/puberty"
   }
@@ -31,20 +31,22 @@ const getStatusDetails = (status: string) => {
     case "enrolling":
       return { 
         label: "Enrolling Now", 
-        color: "bg-primary text-white",
-        badge: "bg-white/10 text-white"
+        badge: "bg-green-100 text-green-700 border-green-200"
       };
     case "coming_soon":
       return { 
         label: "Coming Soon", 
-        color: "bg-white border border-border text-foreground",
-        badge: "bg-primary/10 text-primary"
+        badge: "bg-blue-100 text-blue-700 border-blue-200"
+      };
+    case "seasonal":
+      return { 
+        label: "Seasonal", 
+        badge: "bg-amber-100 text-amber-700 border-amber-200"
       };
     default:
       return { 
-        label: "Seasonal", 
-        color: "bg-accent text-white",
-        badge: "bg-white/20 text-white"
+        label: status, 
+        badge: "bg-secondary/10 text-secondary"
       };
   }
 };
@@ -62,26 +64,40 @@ export default function Programs() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {programs.map((program, idx) => {
-            const details = getStatusDetails(program.status);
+            const isComingSoon = program.status.includes("coming_soon");
+            const cardBg = isComingSoon 
+              ? "bg-white border border-border text-foreground" 
+              : "bg-primary text-white";
+
             return (
               <motion.div
                 key={program.id}
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: idx * 0.1 }}
-                className={`rounded-2xl p-8 flex flex-col h-full ${program.status === 'coming_soon' ? 'shadow-sm' : 'shadow-xl'} ${details.color}`}
+                className={`rounded-2xl p-8 flex flex-col h-full shadow-lg ${cardBg}`}
               >
-                <div className={`
-                  ${details.badge}
-                  self-start px-3 py-1 rounded-full text-xs font-bold tracking-wider uppercase mb-6
-                `}>
-                  {details.label}
+                <div className="flex flex-wrap gap-2 mb-6">
+                  {program.status.map(s => {
+                    const details = getStatusDetails(s);
+                    return (
+                      <div 
+                        key={s}
+                        className={`
+                          ${isComingSoon ? details.badge : 'bg-white/20 text-white border-white/30'}
+                          px-3 py-1 rounded-full text-xs font-bold tracking-wider uppercase border
+                        `}
+                      >
+                        {details.label}
+                      </div>
+                    );
+                  })}
                 </div>
                 
-                <h3 className={`text-2xl font-serif font-bold mb-4 ${program.status === 'coming_soon' ? 'text-primary' : 'text-inherit'}`}>
+                <h3 className={`text-2xl font-serif font-bold mb-4 ${isComingSoon ? 'text-primary' : 'text-inherit'}`}>
                   {program.title}
                 </h3>
-                <p className={`mb-8 leading-relaxed ${program.status === 'coming_soon' ? 'text-muted-foreground' : 'text-white/80'}`}>
+                <p className={`mb-8 leading-relaxed ${isComingSoon ? 'text-muted-foreground' : 'text-white/80'}`}>
                   {program.desc}
                 </p>
                 
@@ -89,9 +105,9 @@ export default function Programs() {
                   <Link href={program.link}>
                     <button className={`
                       flex items-center gap-2 font-bold transition-all hover:gap-3
-                      ${program.status === 'coming_soon' ? 'text-accent' : 'text-white'}
+                      ${isComingSoon ? 'text-accent' : 'text-white'}
                     `}>
-                      {program.status === 'coming_soon' ? "Notify Me When Ready" : "Learn More"} <ArrowRight className="w-4 h-4" />
+                      {isComingSoon ? "Notify Me When Ready" : "Learn More"} <ArrowRight className="w-4 h-4" />
                     </button>
                   </Link>
                 </div>
