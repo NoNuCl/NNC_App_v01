@@ -9,7 +9,7 @@ import { useQuery } from "@tanstack/react-query";
 const COHORTS = [
   { 
     id: 'ramadan-small', 
-    name: 'Ramadan Small (6)', 
+    name: 'Ramadan Weekend', 
     price: '15,000', 
     capacity: 6,
     status: 'open',
@@ -18,7 +18,7 @@ const COHORTS = [
   },
   { 
     id: 'ramadan-medium', 
-    name: 'Ramadan Medium (12)', 
+    name: 'Ramadan Weekday', 
     price: '10,000', 
     capacity: 12,
     status: 'coming_soon',
