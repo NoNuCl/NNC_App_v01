@@ -189,7 +189,7 @@ export default function ProgramNoorWithin() {
             className="relative lg:h-[425px]"
           >
              <img 
-              src="/public/12.png" 
+              src="/12.png" 
               alt="Calm abstract nature texture" 
               className="w-full h-full object-cover rounded-[2rem] shadow-xl"
             />

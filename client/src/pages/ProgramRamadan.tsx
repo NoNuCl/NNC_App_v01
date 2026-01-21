@@ -171,7 +171,7 @@ export default function ProgramRamadan() {
             className="relative lg:h-[320px]"
           >
              <img 
-              src="/public/11.png" 
+              src="/11.png" 
               alt="Ramadan themed image" 
               className="w-full h-full object-cover rounded-[2rem] shadow-xl"
             />
