@@ -8,7 +8,10 @@ export default function ProgramPuberty() {
     <div className="min-h-screen pt-24 pb-20">
       <div className="container mx-auto px-6">
         <div className="mb-10">
-          <Link href="/programs" className="text-muted-foreground hover:text-primary flex items-center gap-2 transition-colors">
+          <Link
+            href="/programs"
+            className="text-muted-foreground hover:text-primary flex items-center gap-2 transition-colors"
+          >
             <ArrowLeft className="w-4 h-4" /> Back to Programs
           </Link>
         </div>
@@ -18,13 +21,16 @@ export default function ProgramPuberty() {
             initial={{ opacity: 0, x: -20 }}
             animate={{ opacity: 1, x: 0 }}
           >
-            <span className="text-accent font-bold tracking-wider uppercase text-sm">Coming Soon</span>
+            <span className="text-accent font-bold tracking-wider uppercase text-sm">
+              Coming Soon
+            </span>
             <h1 className="text-3xl md:text-5xl font-serif font-bold text-primary mt-2 mb-6 leading-tight">
               Puberty & Adolescence
             </h1>
             <p className="text-xl text-muted-foreground leading-relaxed mb-8">
-              Navigating physical and emotional changes with dignity, modesty, and confidence. 
-              A comprehensive program designed to support youth through their transition into adulthood.
+              Navigating physical and emotional changes with dignity, modesty,
+              and confidence. A comprehensive program designed to support youth
+              through their transition into adulthood.
             </p>
 
             <div className="flex flex-wrap gap-6 mb-10">
@@ -55,16 +61,18 @@ export default function ProgramPuberty() {
             transition={{ delay: 0.2 }}
             className="relative lg:h-[400px]"
           >
-             <img 
-              src="/public/unnamed.jpg" 
-              alt="Teens learning and growing" 
+            <img
+              src="/unnamed.jpg"
+              alt="Teens learning and growing"
               className="w-full h-full object-cover rounded-[2rem] shadow-xl"
             />
           </motion.div>
         </div>
 
         <div className="max-w-2xl mx-auto">
-          <h2 className="text-3xl font-serif font-bold text-primary text-center mb-8">Notify Me When Ready</h2>
+          <h2 className="text-3xl font-serif font-bold text-primary text-center mb-8">
+            Notify Me When Ready
+          </h2>
           <GeneralContactForm />
         </div>
       </div>
