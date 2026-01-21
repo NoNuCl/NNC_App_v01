@@ -28,8 +28,8 @@ export default function Home() {
               transition={{ delay: 0.1 }}
               className="text-4xl md:text-6xl lg:text-7xl font-bold font-serif text-primary leading-[1.1] mb-8"
             >
-              Raising grounded, <br className="hidden md:block"/>
-              <span className="text-accent italic">emotionally resilient</span> <br className="hidden md:block"/>
+              Raising <br className="hidden md:block"/>
+              <span className="text-accent italic">emotionally grounded</span> <br className="hidden md:block"/>
               Muslim youth.
             </motion.h1>
 
@@ -77,7 +77,7 @@ export default function Home() {
               {/* Using Unsplash with descriptive comment for nature/calm imagery */}
               {/* nature leaves sunlight aesthetic minimalist */}
               <img 
-                src="https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?q=80&w=1200&auto=format&fit=crop" 
+                src="/public/13.png" 
                 alt="Sunlight filtering through leaves" 
                 className="rounded-[2rem] shadow-2xl relative lg:h-[500px] w-[500px]"
               />

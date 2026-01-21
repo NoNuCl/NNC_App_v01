@@ -171,7 +171,7 @@ export default function ProgramRamadan() {
             className="relative lg:h-[320px]"
           >
              <img 
-              src="https://images.unsplash.com/photo-1581005391379-99a38f4d9904?q=80&w=1200&auto=format&fit=crop" 
+              src="/public/11.png" 
               alt="Ramadan themed image" 
               className="w-full h-full object-cover rounded-[2rem] shadow-xl"
             />
@@ -234,7 +234,7 @@ export default function ProgramRamadan() {
         </div>
 
         <div className="mb-24 max-w-6xl mx-auto">
-          <h2 className="text-3xl font-serif font-bold text-primary text-center mb-12">Choose Your Cohort Size</h2>
+          <h2 className="text-3xl font-serif font-bold text-primary text-center mb-12">Choose Your Cohort</h2>
           <FlexibleGrid count={COHORTS.length}>
             {COHORTS.map((cohort, idx) => {
               const statusData = cohortsStatus?.find(s => s.id === cohort.id);

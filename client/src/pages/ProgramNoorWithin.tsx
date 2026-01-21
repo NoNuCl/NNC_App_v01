@@ -189,7 +189,7 @@ export default function ProgramNoorWithin() {
             className="relative lg:h-[425px]"
           >
              <img 
-              src="https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?q=80&w=1200&auto=format&fit=crop" 
+              src="/public/12.png" 
               alt="Calm abstract nature texture" 
               className="w-full h-full object-cover rounded-[2rem] shadow-xl"
             />
@@ -255,7 +255,7 @@ export default function ProgramNoorWithin() {
 
         {/* Pricing & Cohort Size */}
         <div className="mb-24 max-w-6xl mx-auto">
-          <h2 className="text-3xl font-serif font-bold text-primary text-center mb-12">Choose Your Cohort Size</h2>
+          <h2 className="text-3xl font-serif font-bold text-primary text-center mb-12">Choose Your Cohort</h2>
           <FlexibleGrid count={COHORTS.length}>
             {COHORTS.map((cohort, idx) => {
               const statusData = cohortsStatus?.find(s => s.id === cohort.id);

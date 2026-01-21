@@ -56,7 +56,7 @@ export default function ProgramPuberty() {
             className="relative lg:h-[400px]"
           >
              <img 
-              src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?q=80&w=1200&auto=format&fit=crop" 
+              src="/public/unnamed.jpg" 
               alt="Teens learning and growing" 
               className="w-full h-full object-cover rounded-[2rem] shadow-xl"
             />
