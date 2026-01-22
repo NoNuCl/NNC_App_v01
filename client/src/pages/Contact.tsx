@@ -11,8 +11,10 @@ export default function Contact() {
               Get in Touch
             </h1>
             <p className="text-xl text-muted-foreground leading-relaxed mb-12">
-              Have questions about our curriculum? Want to request a private cohort for your community? 
-              We're here to help.
+              Have questions about our curriculum? <br/>
+              Interested in hosting a private cohort for your community?<br/>
+              We are here to help.<br/>
+              We also welcome feedback — your insights help us grow and serve better.
             </p>
 
             <div className="space-y-8">
