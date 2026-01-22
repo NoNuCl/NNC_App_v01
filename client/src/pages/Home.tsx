@@ -77,7 +77,7 @@ export default function Home() {
               {/* Using Unsplash with descriptive comment for nature/calm imagery */}
               {/* nature leaves sunlight aesthetic minimalist */}
               <img 
-                src="/13.png" 
+                src="/17.png" 
                 alt="Sunlight filtering through leaves" 
                 className="rounded-[2rem] shadow-2xl relative lg:h-[500px] w-[500px]"
               />

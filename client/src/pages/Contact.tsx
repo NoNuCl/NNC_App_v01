@@ -16,6 +16,15 @@ export default function Contact() {
             </p>
 
             <div className="space-y-8">
+              <div className="mt-12 rounded-2xl overflow-hidden shadow-lg h-64 relative">
+                   {/* calm peaceful desk or writing */}
+                  <img 
+                    src="/ContactUs.png"
+                    alt="Contact us desk"
+                    className="w-full h-full object-cover"
+                  />
+               </div>
+              
               <div className="flex items-start gap-4">
                 <div className="p-3 bg-primary/10 rounded-full text-primary">
                   <Mail className="w-6 h-6" />
@@ -48,14 +57,7 @@ export default function Contact() {
               </div>
             </div>
             
-             <div className="mt-12 rounded-2xl overflow-hidden shadow-lg h-64 relative">
-                 {/* calm peaceful desk or writing */}
-                <img 
-                  src="https://images.unsplash.com/photo-1455390582262-044cdead277a?q=80&w=800&auto=format&fit=crop"
-                  alt="Contact us desk"
-                  className="w-full h-full object-cover"
-                />
-             </div>
+            
           </div>
 
           <div>

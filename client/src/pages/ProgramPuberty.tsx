@@ -62,7 +62,7 @@ export default function ProgramPuberty() {
             className="relative lg:h-[400px]"
           >
             <img
-              src="/unnamed.jpg"
+              src="/puberty flowers with logo.png"
               alt="Teens learning and growing"
               className="w-full h-full object-cover rounded-[2rem] shadow-xl"
             />
